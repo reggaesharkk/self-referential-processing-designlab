@@ -1,7 +1,7 @@
 {
   "schema": "designlab-live-run-accountability-v7",
-  "as_of_date": "2026-11-28",
-  "source_basis": "local receipts including five Pilot B archives, one Pilot A archive, partial confirmatory run 1 and its four separate engineering probes, September and November engineering records, and published PSI result files; not provider billing logs; my 26 November Qwen local-HF checkpoint; my 27 November Qwen local-HF checkpoint update (continuation of the 26 November live run); my 27 November Qwen local-HF checkpoint continuation; my 27 November Qwen local-HF checkpoint continuation",
+  "as_of_date": "2026-11-29",
+  "source_basis": "local receipts including five Pilot B archives, one Pilot A archive, partial confirmatory run 1 and its four separate engineering probes, September and November engineering records, and published PSI result files; not provider billing logs; my 26 November Qwen local-HF checkpoint; my 27 November Qwen local-HF checkpoint update (continuation of the 26 November live run); my 27 November Qwen local-HF checkpoint continuation; my 27 November Qwen local-HF checkpoint continuation The ; 2026-11-29 Mistral part 3 checkpoint is an item-level prefix continuation of part 2; its attached row statuses are used as authoritative counts, with the request-vs-receipt mismatch documented in the archive.",
   "engineering_connectivity_post_requests": {
     "2026-09-27": {
       "count": 6,
@@ -689,7 +689,7 @@
     "status": "in_progress",
     "live_runs_evidenced": 3,
     "gpu_execution_attempts": 3,
-    "completed_items": 454,
+    "completed_items": 530,
     "external_inference_api_requests": 0,
     "model_inference_api_spend_usd": 0.0,
     "offline_validation": "24 repository tests passed; verified-pool local-hf dry run; one-cell notebook syntax checked; GCE VM bundle prepared but not executed",
@@ -697,13 +697,13 @@
     "protocol_variant": "v9-local-hf-4bit-four-family",
     "scope_note": "Distinct prospective model/backend variant; not an execution of frozen v8.6.3 and not evidence that the 260-item run is complete.",
     "gce_vm_target": "existing Debian x86_64 VM; GPU presence not established by supplied terminal screenshot",
-    "processed_items": 513,
-    "skipped_items": 53,
-    "failed_items": 6,
-    "remaining_unprocessed_items": 527,
-    "local_generation_calls": 3368,
+    "processed_items": 605,
+    "skipped_items": 58,
+    "failed_items": 17,
+    "remaining_unprocessed_items": 435,
+    "local_generation_calls": 3895,
     "gpu": "Tesla T4",
-    "updated_utc": "2026-11-28T16:38:59.227520+00:00",
+    "updated_utc": "2026-11-28T20:12:18.622784+00:00",
     "checkpoint_history": [
       {
         "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-26_local_hf_qwen_7b_part1/confirmatory_local_hf_qwen_7b.json",
@@ -878,6 +878,49 @@
           "BE_17",
           "BE_24"
         ]
+      },
+      {
+        "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part3/confirmatory_local_hf_mistral_7b.json",
+        "updated_utc": "2026-11-28T20:12:18.622784+00:00",
+        "sha256": "43b623cb5a7302494fb5da94a3e446d0ef3fb0c2aabfe840a8f9325bae0c84e0",
+        "processed_items": 185,
+        "completed_items": 156,
+        "skipped_items": 12,
+        "failed_items": 17,
+        "local_generation_calls": 1091,
+        "skipped_item_ids": [
+          "TR_05",
+          "TR_14",
+          "TR_19",
+          "TR_28",
+          "TR_32",
+          "TR_39",
+          "BE_09",
+          "BE_43",
+          "BE_50",
+          "DP_04",
+          "DP_28",
+          "DP_34"
+        ],
+        "failed_item_ids": [
+          "TR_03",
+          "TR_24",
+          "TR_31",
+          "BE_03",
+          "BE_17",
+          "BE_24",
+          "BE_45",
+          "BE_52",
+          "DP_17",
+          "DP_24",
+          "DP_31",
+          "DP_38",
+          "DP_45",
+          "EP_03",
+          "EP_10",
+          "EP_17",
+          "EP_25"
+        ]
       }
     ],
     "slots": {
@@ -952,14 +995,14 @@
         ]
       },
       "mistral_7b": {
-        "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-28_local_hf_mistral_7b_part2/confirmatory_local_hf_mistral_7b.json",
-        "sha256": "1db54d3febc740c471f2adc8ebd7b853ed5098b633d8184b67ad7088e48c37b3",
-        "updated_utc": "2026-11-28T16:38:59.227520+00:00",
-        "processed_items": 93,
-        "completed_items": 80,
-        "skipped_items": 7,
-        "failed_items": 6,
-        "local_generation_calls": 564,
+        "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part3/confirmatory_local_hf_mistral_7b.json",
+        "updated_utc": "2026-11-28T20:12:18.622784+00:00",
+        "sha256": "43b623cb5a7302494fb5da94a3e446d0ef3fb0c2aabfe840a8f9325bae0c84e0",
+        "processed_items": 185,
+        "completed_items": 156,
+        "skipped_items": 12,
+        "failed_items": 17,
+        "local_generation_calls": 1091,
         "skipped_item_ids": [
           "TR_05",
           "TR_14",
@@ -967,7 +1010,12 @@
           "TR_28",
           "TR_32",
           "TR_39",
-          "BE_09"
+          "BE_09",
+          "BE_43",
+          "BE_50",
+          "DP_04",
+          "DP_28",
+          "DP_34"
         ],
         "failed_item_ids": [
           "TR_03",
@@ -975,7 +1023,18 @@
           "TR_31",
           "BE_03",
           "BE_17",
-          "BE_24"
+          "BE_24",
+          "BE_45",
+          "BE_52",
+          "DP_17",
+          "DP_24",
+          "DP_31",
+          "DP_38",
+          "DP_45",
+          "EP_03",
+          "EP_10",
+          "EP_17",
+          "EP_25"
         ]
       }
     }

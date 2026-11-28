@@ -2,18 +2,18 @@
 
 I keep my connectivity check, Pilot B and Pilot A runners, confirmatory runner, rate card, Colab notebook, receipts, and run ledger here. I made these additions without changing the frozen v8.6.3 files or `items_pool_v1.json`. My entrypoints default to offline dry runs. My Colab notebook reads `OPENROUTER_API_KEY` from Colab Secrets without printing it, runs connectivity checks first, and only starts the confirmatory pipeline if all four slots pass.
 
-## My local GPU progress on 28 November 2026
+## My local GPU progress on 29 November 2026
 
-I have processed 513 of 1,040 planned model/item pairs across four families. My checkpoints record 454 complete pipelines, 53 style-scrub skips, 6 failed items, and 3,368 local generations at USD 0.00 external inference spend.
+I have processed 605 of 1,040 planned model/item pairs across four families. My archived item rows record 530 complete pipelines, 58 style-scrub skips, 17 failed-closed items, and 3,895 local generations at USD 0.00 external inference API spend.
 
 | Tested family | Processed | Complete | Skipped | Remaining | Generations |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Qwen 7B | 260 | 246 | 14 | 0 | 1,726 |
 | Gemma 9B | 160 | 128 | 32 | 100 | 1,078 |
 | Llama 8B | 0 | 0 | 0 | 260 | 0 |
-| Mistral 7B | 93 | 80 | 7 | 167 | 564 |
+| Mistral 7B | 185 | 156 | 12 | 75 | 1,091 |
 
-I processed 35.8% of the Mistral pool through BE_41. Six additional processed items stopped with failed_closed status. [My Mistral T4 checkpoint](confirmatory_receipts/2026-11-28_local_hf_mistral_7b_part2/confirmatory_local_hf_mistral_7b.json)
+I advanced the Mistral slot to 185/260 items through EP_29. Its preserved JSON rows record 156 complete items, 12 terminal style-scrub skips, and 17 failed-closed items; the request gave a different status breakdown, documented in the [checkpoint reconciliation](confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part3/RECONCILIATION.md). I recorded 1,091 local T4 generations, USD 0.00 external inference spend, and no external HTTP requests. [My Mistral T4 checkpoint and SHA-256 manifest](confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part3/)
 
 I reached 61.5% of the Gemma pool on a Tesla T4. I processed all 52 TR, BE, and DP items and EP_01 through EP_04, including a style-scrub skip on EP_02. I verified that the first 135 item records and 904 generations match my earlier Gemma checkpoint. [Gemma part 2 and SHA-256 manifest](confirmatory_receipts/2026-11-28_local_hf_gemma_9b_part2/)
 

@@ -20,18 +20,18 @@ Collection under v8.6.3 is paused. I pinned all 12 open-weight model sources, bu
 
 I recorded five Pilot B runs, one 50-item Pilot A run, and one partial OpenRouter confirmatory run. Pilot B passed all four model slots on its five-item slice. The OpenRouter run stopped making successful requests after a credit error. I keep the per-run counts, costs, and receipts in the [accountability ledger](research/v9_0_prospective/provenance_2026_11_26/run_count_summary.json).
 
-### Local GPU checkpoints · 28 November 2026
+### Local GPU checkpoints · 29 November 2026
 
-I plan to process the same 260 items with each of four model families. So far I have processed **513 of 1,040 model/item pairs**. Of those, 454 completed all five stages, 6 failed closed, and 53 were skipped after the neutral rewrite missed the 45–55 word window. I recorded 3,368 local generations and USD 0.00 in external inference spend.
+I am processing the same 260 items with each of four model families. Across my current checkpoints, I have processed **605 of 1,040 model/item pairs**. The archived item rows record 530 complete pipelines, 17 failed-closed items, and 58 style-scrub skips. I recorded 3,895 local T4 generations and USD 0.00 in external inference API spend.
 
 | Tested family | Processed | Complete | Skipped | Remaining | Generations |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Qwen 7B | 260 | 246 | 14 | 0 | 1,726 |
 | Gemma 9B | 160 | 128 | 32 | 100 | 1,078 |
 | Llama 8B | 0 | 0 | 0 | 260 | 0 |
-| Mistral 7B | 93 | 80 | 7 | 167 | 564 |
+| Mistral 7B | 185 | 156 | 12 | 75 | 1,091 |
 
-I processed 35.8% of the Mistral pool through BE_41. Six additional processed items stopped with failed_closed status. [My Mistral T4 checkpoint](research/v9_0_prospective/confirmatory_receipts/2026-11-28_local_hf_mistral_7b_part2/confirmatory_local_hf_mistral_7b.json)
+I advanced the Mistral slot to 185/260 items through EP_29. Its preserved JSON rows record 156 complete items, 12 terminal style-scrub skips, and 17 failed-closed items; the request gave a different status breakdown, documented in the [checkpoint reconciliation](research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part3/RECONCILIATION.md). I recorded 1,091 local T4 generations, USD 0.00 external inference spend, and no external HTTP requests. [My Mistral T4 checkpoint and SHA-256 manifest](research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part3/)
 
 I archive successive checkpoints so readers can trace each run as it progresses. [Checkpoint archive](research/v9_0_prospective/confirmatory_receipts/)
 
