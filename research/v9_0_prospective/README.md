@@ -4,18 +4,18 @@ I keep my connectivity check, Pilot B and Pilot A runners, confirmatory runner, 
 
 ## My local GPU progress on 29 November 2026
 
-I have processed 686 of 1,040 planned model/item pairs across four families. My archived item rows record 594 complete pipelines, 73 style-scrub skips, 19 failed-closed items, and 4,450 local generations at USD 0.00 external inference API spend.
+I have processed 756 of 1,040 planned model/item pairs across four families. My archived item rows record 652 complete pipelines, 85 style-scrub skips, 19 failed-closed items, and 4,916 local generations at USD 0.00 external inference API spend.
 
 | Tested family | Processed | Complete | Skipped | Remaining | Generations |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Qwen 7B | 260 | 246 | 14 | 0 | 1,726 |
-| Gemma 9B | 190 | 147 | 43 | 70 | 1,284 |
+| Gemma 9B | 260 | 205 | 55 | 0 | 1,750 |
 | Llama 8B | 0 | 0 | 0 | 260 | 0 |
 | Mistral 7B | 236 | 201 | 16 | 24 | 1,440 |
 
 I advanced the Mistral slot to 236/260 items through ET_28. Its item-level rows record 201 complete items, 16 terminal style-scrub skips, and 19 failed-closed items. I recorded 1,440 local T4 generations, USD 0.00 external inference spend, and no external HTTP requests. This checkpoint continues the prior 207-item / 1,248-call receipt. [My Mistral checkpoint and SHA-256 manifest](confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part5/); [checkpoint notes](confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part5/CHECKPOINT_NOTES.md)
 
-I advanced the Gemma slot to 190/260 items through EP_34. Its item-level rows record 147 complete items, 43 terminal style-scrub skips, and 0 failed-closed items. I recorded 1,284 local T4 generations, USD 0.00 external inference spend, and no external HTTP requests. This checkpoint continues the prior 160-item / 1,078-call receipt. [My Gemma checkpoint and SHA-256 manifest](confirmatory_receipts/2026-11-29_local_hf_gemma_9b_part3/); [checkpoint notes](confirmatory_receipts/2026-11-29_local_hf_gemma_9b_part3/CHECKPOINT_NOTES.md)
+I processed all 260 items in the Gemma slot through EP_52. The checkpoint records 205 complete pipelines, 55 terminal style-scrub skips, and 0 failed-closed items. All items reached a terminal status, though 55 skipped items mean the slot does not have 260 complete pipelines. The run used 1,750 local T4 generations, with USD 0.00 external inference spend and no external HTTP requests. [Gemma final checkpoint and SHA-256 manifest](confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/); [checkpoint notes](confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/CHECKPOINT_NOTES.md)
 
 ## My verified pool and budget
 
