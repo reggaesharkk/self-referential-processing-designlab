@@ -4,16 +4,16 @@ I keep my connectivity check, Pilot B and Pilot A runners, confirmatory runner, 
 
 ## My local GPU progress on 29 November 2026
 
-I have processed 605 of 1,040 planned model/item pairs across four families. My archived item rows record 530 complete pipelines, 58 style-scrub skips, 17 failed-closed items, and 3,895 local generations at USD 0.00 external inference API spend.
+I have processed 627 of 1,040 planned model/item pairs across four families. My archived item rows record 550 complete pipelines, 59 style-scrub skips, 18 failed-closed items, and 4,052 local generations at USD 0.00 external inference API spend.
 
 | Tested family | Processed | Complete | Skipped | Remaining | Generations |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Qwen 7B | 260 | 246 | 14 | 0 | 1,726 |
 | Gemma 9B | 160 | 128 | 32 | 100 | 1,078 |
 | Llama 8B | 0 | 0 | 0 | 260 | 0 |
-| Mistral 7B | 185 | 156 | 12 | 75 | 1,091 |
+| Mistral 7B | 207 | 176 | 13 | 53 | 1,248 |
 
-I advanced the Mistral slot to 185/260 items through EP_29. Its preserved JSON rows record 156 complete items, 12 terminal style-scrub skips, and 17 failed-closed items; the request gave a different status breakdown, documented in the [checkpoint reconciliation](confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part3/RECONCILIATION.md). I recorded 1,091 local T4 generations, USD 0.00 external inference spend, and no external HTTP requests. [My Mistral T4 checkpoint and SHA-256 manifest](confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part3/)
+I advanced the Mistral slot to 207/260 items through EP_51. Its item-level rows record 176 complete items, 13 terminal style-scrub skips, and 18 failed-closed items. I recorded 1,248 local T4 generations, USD 0.00 external inference spend, and no external HTTP requests. The new checkpoint continues the prior 185-item / 1,091-call receipt. [My Mistral T4 checkpoint and SHA-256 manifest](confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part4/); [checkpoint notes](confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part4/CHECKPOINT_NOTES.md)
 
 I reached 61.5% of the Gemma pool on a Tesla T4. I processed all 52 TR, BE, and DP items and EP_01 through EP_04, including a style-scrub skip on EP_02. I verified that the first 135 item records and 904 generations match my earlier Gemma checkpoint. [Gemma part 2 and SHA-256 manifest](confirmatory_receipts/2026-11-28_local_hf_gemma_9b_part2/)
 
