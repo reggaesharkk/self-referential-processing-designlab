@@ -22,16 +22,16 @@ I recorded five Pilot B runs, one 50-item Pilot A run, and one partial OpenRoute
 
 ### Local GPU checkpoints · 30 November 2026
 
-I am processing the same 260 items with each of four model families. Across my current checkpoints, I have processed **889 of 1,040 model/item pairs**. The archived item rows record 777 complete pipelines, 21 failed-closed items, and 91 style-scrub skips. I recorded 5,733 local T4 generations and USD 0.00 in external inference API spend.
+I am processing the same 260 items with each of four model families. Across my current checkpoints, I have processed **913 of 1,040 model/item pairs**. The archived item rows record 800 complete pipelines, 22 failed-closed items, and 91 style-scrub skips. I recorded 5,900 local T4 generations and USD 0.00 in external inference API spend.
 
 | Tested family | Processed | Complete | Skipped | Remaining | Generations |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Qwen 7B | 260 | 246 | 14 | 0 | 1,726 |
 | Gemma 9B | 260 | 205 | 55 | 0 | 1,750 |
 | Llama 8B | 133 | 125 | 6 | 127 | 817 |
-| Mistral 7B | 236 | 201 | 16 | 24 | 1,440 |
+| Mistral 7B | 260 | 224 | 16 | 0 | 1,607 |
 
-I advanced the Mistral slot to 236/260 items through ET_28. Its item-level rows record 201 complete items, 16 terminal style-scrub skips, and 19 failed-closed items. I recorded 1,440 local T4 generations, USD 0.00 external inference spend, and no external HTTP requests. This checkpoint continues the prior 207-item / 1,248-call receipt. [My Mistral checkpoint and SHA-256 manifest](research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part5/); [checkpoint notes](research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part5/CHECKPOINT_NOTES.md)
+I processed all 260 Mistral items through ET_52. The final checkpoint records 224 complete pipelines, 16 terminal style-scrub skips, and 20 failed-closed items. Its `run_status` is `completed_with_item_failures` and `complete_pipeline` is false. The receipt reports a resume source hash different from my previously archived latest Mistral checkpoint. I documented the source hash and record differences in [my checkpoint notes](research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/CHECKPOINT_NOTES.md). The run used 1,607 local T4 generations, with USD 0.00 external inference spend and no external HTTP requests. [Mistral final result, checkpoint, and SHA-256 manifest](research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/)
 
 I processed all 260 items in the Gemma slot through EP_52. The checkpoint records 205 complete pipelines, 55 terminal style-scrub skips, and 0 failed-closed items. All items reached a terminal status, though 55 skipped items mean the slot does not have 260 complete pipelines. The run used 1,750 local T4 generations, with USD 0.00 external inference spend and no external HTTP requests. [Gemma final checkpoint and SHA-256 manifest](research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/); [checkpoint notes](research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/CHECKPOINT_NOTES.md)
 

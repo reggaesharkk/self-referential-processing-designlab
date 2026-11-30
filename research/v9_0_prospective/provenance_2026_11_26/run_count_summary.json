@@ -1,7 +1,7 @@
 {
   "schema": "designlab-live-run-accountability-v7",
   "as_of_date": "2026-11-30",
-  "source_basis": "local receipts including five Pilot B archives, one Pilot A archive, partial confirmatory run 1 and its four separate engineering probes, September and November engineering records, and published PSI result files; not provider billing logs; my 26 November Qwen local-HF checkpoint; my 27 November Qwen local-HF checkpoint update (continuation of the 26 November live run); my 27 November Qwen local-HF checkpoint continuation; my 27 November Qwen local-HF checkpoint continuation The ; 2026-11-29 Mistral part 3 checkpoint is an item-level prefix continuation of part 2; its attached row statuses are used as authoritative counts, with the request-vs-receipt mismatch documented in the archive.; 2026-11-29 Mistral local-HF checkpoint continuation through EP_51, prefix-verified against part 3; 2026-11-29 Gemma and Mistral local-HF checkpoint continuations, item/call-prefix verified against their prior slot receipts; 2026-11-29 Gemma final local-HF checkpoint through all 260 items, prefix-verified against part 3; 2026-11-29 first recorded Llama 8B local-HF T4 checkpoint through BE_20; 2026-11-30 archived Llama 8B T4 checkpoint through DP_29, prefix-verified against part 1",
+  "source_basis": "local receipts including five Pilot B archives, one Pilot A archive, partial confirmatory run 1 and its four separate engineering probes, September and November engineering records, and published PSI result files; not provider billing logs; my 26 November Qwen local-HF checkpoint; my 27 November Qwen local-HF checkpoint update (continuation of the 26 November live run); my 27 November Qwen local-HF checkpoint continuation; my 27 November Qwen local-HF checkpoint continuation The ; 2026-11-29 Mistral part 3 checkpoint is an item-level prefix continuation of part 2; its attached row statuses are used as authoritative counts, with the request-vs-receipt mismatch documented in the archive.; 2026-11-29 Mistral local-HF checkpoint continuation through EP_51, prefix-verified against part 3; 2026-11-29 Gemma and Mistral local-HF checkpoint continuations, item/call-prefix verified against their prior slot receipts; 2026-11-29 Gemma final local-HF checkpoint through all 260 items, prefix-verified against part 3; 2026-11-29 first recorded Llama 8B local-HF T4 checkpoint through BE_20; 2026-11-30 archived Llama 8B T4 checkpoint through DP_29, prefix-verified against part 1; 2026-11-30 Mistral final local-HF checkpoint, resumed from recorded source hash c5429b...; its resume source differs from the latest archived Mistral checkpoint and the item/call prefix discrepancy is documented with the receipt",
   "engineering_connectivity_post_requests": {
     "2026-09-27": {
       "count": 6,
@@ -689,7 +689,7 @@
     "status": "in_progress",
     "live_runs_evidenced": 4,
     "gpu_execution_attempts": 4,
-    "completed_items": 777,
+    "completed_items": 800,
     "external_inference_api_requests": 0,
     "model_inference_api_spend_usd": 0.0,
     "offline_validation": "24 repository tests passed; verified-pool local-hf dry run; one-cell notebook syntax checked; GCE VM bundle prepared but not executed",
@@ -697,13 +697,13 @@
     "protocol_variant": "v9-local-hf-4bit-four-family",
     "scope_note": "Distinct prospective model/backend variant; not an execution of frozen v8.6.3 and not evidence that the 260-item run is complete.",
     "gce_vm_target": "existing Debian x86_64 VM; GPU presence not established by supplied terminal screenshot",
-    "processed_items": 889,
+    "processed_items": 913,
     "skipped_items": 91,
-    "failed_items": 21,
-    "remaining_unprocessed_items": 151,
-    "local_generation_calls": 5733,
+    "failed_items": 22,
+    "remaining_unprocessed_items": 127,
+    "local_generation_calls": 5900,
     "gpu": "Tesla T4",
-    "updated_utc": "2026-11-29T14:03:42.122369+00:00",
+    "updated_utc": "2026-11-30T08:51:41.519894+00:00",
     "checkpoint_history": [
       {
         "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-26_local_hf_qwen_7b_part1/confirmatory_local_hf_qwen_7b.json",
@@ -1188,6 +1188,71 @@
         ],
         "run_status": "in_progress",
         "complete_pipeline": false
+      },
+      {
+        "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/confirmatory_local_hf_mistral_7b.json",
+        "source_zip_path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/v9_0_local_hf_mistral_7b_final_results.zip",
+        "updated_utc": "2026-11-30T08:51:41.519894+00:00",
+        "sha256": "e260e4135c1033bfce067a8af26dc96e07681780b6a7b4af2013b22dce7843f8",
+        "zip_sha256": "38dc9d3e6b527cbfb18257f6e4431ec202e0f910d58b32780135ac92a834b590",
+        "processed_items": 260,
+        "completed_items": 224,
+        "skipped_items": 16,
+        "failed_items": 20,
+        "local_generation_calls": 1607,
+        "skipped_item_ids": [
+          "TR_05",
+          "TR_14",
+          "TR_19",
+          "TR_28",
+          "TR_32",
+          "TR_39",
+          "BE_09",
+          "BE_43",
+          "BE_50",
+          "DP_04",
+          "DP_28",
+          "DP_34",
+          "EP_49",
+          "ET_06",
+          "ET_15",
+          "ET_26"
+        ],
+        "failed_item_ids": [
+          "TR_03",
+          "TR_24",
+          "TR_31",
+          "BE_03",
+          "BE_17",
+          "BE_24",
+          "BE_45",
+          "BE_52",
+          "DP_17",
+          "DP_24",
+          "DP_31",
+          "DP_38",
+          "DP_45",
+          "EP_03",
+          "EP_10",
+          "EP_17",
+          "EP_25",
+          "EP_46",
+          "ET_17",
+          "ET_31"
+        ],
+        "run_status": "completed_with_item_failures",
+        "complete_pipeline": false,
+        "resume_metadata": {
+          "source_sha256": "c5429b21d324901a4fe1a2f2b64e90ceb0db54032d0c110d356fef2dee424348",
+          "completed_items_reused": 199,
+          "prior_calls_preserved": 1421,
+          "same_slot_required": true
+        },
+        "previous_archived_checkpoint_sha256": "bc8e75d85d81362c30c49fc0093247f4f12a65996ae7455d35582cb8975749ab",
+        "item_prefix_match_to_previous_checkpoint": false,
+        "call_prefix_match_to_previous_checkpoint": false,
+        "first_item_difference_zero_based": 234,
+        "first_call_difference_zero_based": 1421
       }
     ],
     "slots": {
@@ -1290,14 +1355,16 @@
         "complete_pipeline": false
       },
       "mistral_7b": {
-        "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_mistral_7b_part5/confirmatory_local_hf_mistral_7b.json",
-        "updated_utc": "2026-11-29T08:17:16.582118+00:00",
-        "sha256": "bc8e75d85d81362c30c49fc0093247f4f12a65996ae7455d35582cb8975749ab",
-        "processed_items": 236,
-        "completed_items": 201,
+        "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/confirmatory_local_hf_mistral_7b.json",
+        "source_zip_path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/v9_0_local_hf_mistral_7b_final_results.zip",
+        "updated_utc": "2026-11-30T08:51:41.519894+00:00",
+        "sha256": "e260e4135c1033bfce067a8af26dc96e07681780b6a7b4af2013b22dce7843f8",
+        "zip_sha256": "38dc9d3e6b527cbfb18257f6e4431ec202e0f910d58b32780135ac92a834b590",
+        "processed_items": 260,
+        "completed_items": 224,
         "skipped_items": 16,
-        "failed_items": 19,
-        "local_generation_calls": 1440,
+        "failed_items": 20,
+        "local_generation_calls": 1607,
         "skipped_item_ids": [
           "TR_05",
           "TR_14",
@@ -1335,8 +1402,22 @@
           "EP_17",
           "EP_25",
           "EP_46",
-          "ET_17"
-        ]
+          "ET_17",
+          "ET_31"
+        ],
+        "run_status": "completed_with_item_failures",
+        "complete_pipeline": false,
+        "resume_metadata": {
+          "source_sha256": "c5429b21d324901a4fe1a2f2b64e90ceb0db54032d0c110d356fef2dee424348",
+          "completed_items_reused": 199,
+          "prior_calls_preserved": 1421,
+          "same_slot_required": true
+        },
+        "previous_archived_checkpoint_sha256": "bc8e75d85d81362c30c49fc0093247f4f12a65996ae7455d35582cb8975749ab",
+        "item_prefix_match_to_previous_checkpoint": false,
+        "call_prefix_match_to_previous_checkpoint": false,
+        "first_item_difference_zero_based": 234,
+        "first_call_difference_zero_based": 1421
       },
       "llama_8b": {
         "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_part2/confirmatory_local_hf_llama_8b.json",

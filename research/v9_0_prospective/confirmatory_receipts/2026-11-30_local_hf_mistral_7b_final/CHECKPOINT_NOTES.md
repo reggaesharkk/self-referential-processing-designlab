@@ -1,0 +1,7 @@
+# Mistral 7B final local-HF checkpoint notes
+
+I archived the supplied ZIP and its checkpoint JSON byte-for-byte. The ZIP SHA-256 is `38dc9d3e6b527cbfb18257f6e4431ec202e0f910d58b32780135ac92a834b590`. The JSON SHA-256 is `e260e4135c1033bfce067a8af26dc96e07681780b6a7b4af2013b22dce7843f8` and its recorded update time is `2026-11-30T08:51:41.519894+00:00`.
+
+All 260 item records reached a terminal status. The item rows and summary agree: 224 complete pipelines, 16 skipped for `skipped_due_to_style_scrub_range`, and 20 `failed_closed`. The run reports `completed_with_item_failures` and `complete_pipeline: false`. It contains 1,607 local Tesla T4 generations, 0 external inference API requests, and USD 0.00 external model API spend.
+
+The checkpoint's `resume_metadata` says it resumed from source SHA-256 `c5429b21d324901a4fe1a2f2b64e90ceb0db54032d0c110d356fef2dee424348`, reused 199 completed items, and preserved 1421 calls. That source hash differs from my latest previously archived Mistral checkpoint SHA-256 `bc8e75d85d81362c30c49fc0093247f4f12a65996ae7455d35582cb8975749ab`. Comparing the records, the first item-level difference is at zero-based row 234 and the first call difference is at zero-based call 1421. I preserve both histories and record this provenance difference rather than describing the file as an exact continuation of the latest archived checkpoint. The receipt's own metadata identifies this as a resumed Mistral run, so I have not counted another independent live run.
