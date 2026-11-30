@@ -1,7 +1,7 @@
 {
   "schema": "designlab-live-run-accountability-v7",
   "as_of_date": "2026-11-30",
-  "source_basis": "local receipts including five Pilot B archives, one Pilot A archive, partial confirmatory run 1 and its four separate engineering probes, September and November engineering records, and published PSI result files; not provider billing logs; my 26 November Qwen local-HF checkpoint; my 27 November Qwen local-HF checkpoint update (continuation of the 26 November live run); my 27 November Qwen local-HF checkpoint continuation; my 27 November Qwen local-HF checkpoint continuation The ; 2026-11-29 Mistral part 3 checkpoint is an item-level prefix continuation of part 2; its attached row statuses are used as authoritative counts, with the request-vs-receipt mismatch documented in the archive.; 2026-11-29 Mistral local-HF checkpoint continuation through EP_51, prefix-verified against part 3; 2026-11-29 Gemma and Mistral local-HF checkpoint continuations, item/call-prefix verified against their prior slot receipts; 2026-11-29 Gemma final local-HF checkpoint through all 260 items, prefix-verified against part 3; 2026-11-29 first recorded Llama 8B local-HF T4 checkpoint through BE_20; 2026-11-30 archived Llama 8B T4 checkpoint through DP_29, prefix-verified against part 1; 2026-11-30 Mistral final local-HF checkpoint, resumed from recorded source hash c5429b...; its resume source differs from the latest archived Mistral checkpoint and the item/call prefix discrepancy is documented with the receipt",
+  "source_basis": "local receipts including five Pilot B archives, one Pilot A archive, partial confirmatory run 1 and its four separate engineering probes, September and November engineering records, and published PSI result files; not provider billing logs; my 26 November Qwen local-HF checkpoint; my 27 November Qwen local-HF checkpoint update (continuation of the 26 November live run); my 27 November Qwen local-HF checkpoint continuation; my 27 November Qwen local-HF checkpoint continuation The ; 2026-11-29 Mistral part 3 checkpoint is an item-level prefix continuation of part 2; its attached row statuses are used as authoritative counts, with the request-vs-receipt mismatch documented in the archive.; 2026-11-29 Mistral local-HF checkpoint continuation through EP_51, prefix-verified against part 3; 2026-11-29 Gemma and Mistral local-HF checkpoint continuations, item/call-prefix verified against their prior slot receipts; 2026-11-29 Gemma final local-HF checkpoint through all 260 items, prefix-verified against part 3; 2026-11-29 first recorded Llama 8B local-HF T4 checkpoint through BE_20; 2026-11-30 archived Llama 8B T4 checkpoint through DP_29, prefix-verified against part 1; 2026-11-30 Mistral final local-HF checkpoint, resumed from recorded source hash c5429b...; its resume source differs from the latest archived Mistral checkpoint and the item/call prefix discrepancy is documented with the receipt; 2026-11-30 Llama final local-HF checkpoint through ET_52, prefix-verified against part 2; resume-source hash discrepancy documented in its receipt",
   "engineering_connectivity_post_requests": {
     "2026-09-27": {
       "count": 6,
@@ -686,24 +686,24 @@
     "404": 1
   },
   "local_hf_confirmatory_variant": {
-    "status": "in_progress",
+    "status": "completed_with_item_failures",
     "live_runs_evidenced": 4,
     "gpu_execution_attempts": 4,
-    "completed_items": 800,
+    "completed_items": 919,
     "external_inference_api_requests": 0,
     "model_inference_api_spend_usd": 0.0,
     "offline_validation": "24 repository tests passed; verified-pool local-hf dry run; one-cell notebook syntax checked; GCE VM bundle prepared but not executed",
     "item_pool_sha256": "128ff78bb6beb1640fa51897ab97dbb9d07dc56de276973d05a48dda524b53d3",
     "protocol_variant": "v9-local-hf-4bit-four-family",
-    "scope_note": "Distinct prospective model/backend variant; not an execution of frozen v8.6.3 and not evidence that the 260-item run is complete.",
+    "scope_note": "Distinct prospective model/backend variant, separate from frozen v8.6.3. All four tested slots now have terminal records for all 260 items. The 1,040 pairs include 919 complete pipelines, 96 style-scrub skips, and 25 failed-closed items, so fewer than 1,040 pipelines completed all stages.",
     "gce_vm_target": "existing Debian x86_64 VM; GPU presence not established by supplied terminal screenshot",
-    "processed_items": 913,
-    "skipped_items": 91,
-    "failed_items": 22,
-    "remaining_unprocessed_items": 127,
-    "local_generation_calls": 5900,
+    "processed_items": 1040,
+    "skipped_items": 96,
+    "failed_items": 25,
+    "remaining_unprocessed_items": 0,
+    "local_generation_calls": 6673,
     "gpu": "Tesla T4",
-    "updated_utc": "2026-11-30T08:51:41.519894+00:00",
+    "updated_utc": "2026-11-30T17:02:30.730351+00:00",
     "checkpoint_history": [
       {
         "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-26_local_hf_qwen_7b_part1/confirmatory_local_hf_qwen_7b.json",
@@ -1253,6 +1253,50 @@
         "call_prefix_match_to_previous_checkpoint": false,
         "first_item_difference_zero_based": 234,
         "first_call_difference_zero_based": 1421
+      },
+      {
+        "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/confirmatory_local_hf_llama_8b.json",
+        "source_zip_path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/v9_0_local_hf_llama_8b_final_results.zip",
+        "updated_utc": "2026-11-30T17:02:30.730351+00:00",
+        "sha256": "f10a971dc04f9d23862dcc1ffe9a77186526685eb028bfd0a67b9e6fb384164d",
+        "zip_sha256": "f9b7356dc04bfd85590c398588cb104df05ccd7cbae6df5b95995f3d9044029c",
+        "processed_items": 260,
+        "completed_items": 244,
+        "skipped_items": 11,
+        "failed_items": 5,
+        "local_generation_calls": 1590,
+        "skipped_item_ids": [
+          "TR_04",
+          "TR_30",
+          "BE_15",
+          "BE_49",
+          "DP_01",
+          "DP_05",
+          "DP_31",
+          "EP_02",
+          "EP_04",
+          "EP_21",
+          "ET_10"
+        ],
+        "failed_item_ids": [
+          "TR_24",
+          "BE_17",
+          "DP_38",
+          "EP_31",
+          "ET_24"
+        ],
+        "run_status": "completed_with_item_failures",
+        "complete_pipeline": false,
+        "resume_metadata": {
+          "source_sha256": "47d7aa82fb8ffc43e75233dbc47514877cf049a04a4b36a912ff43001dcd0d40",
+          "completed_items_reused": 209,
+          "prior_calls_preserved": 1374,
+          "same_slot_required": true
+        },
+        "previous_archived_checkpoint_sha256": "2aa9bd7786dff55264eac534d3fcba5b49828c9a2ae8e32adfed9f446f2347a1",
+        "item_prefix_match_to_previous_checkpoint": true,
+        "call_prefix_match_to_previous_checkpoint": true,
+        "resume_source_sha256_matches_previous_archive": false
       }
     ],
     "slots": {
@@ -1420,28 +1464,48 @@
         "first_call_difference_zero_based": 1421
       },
       "llama_8b": {
-        "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_part2/confirmatory_local_hf_llama_8b.json",
-        "updated_utc": "2026-11-29T14:03:42.122369+00:00",
-        "sha256": "2aa9bd7786dff55264eac534d3fcba5b49828c9a2ae8e32adfed9f446f2347a1",
-        "processed_items": 133,
-        "completed_items": 125,
-        "skipped_items": 6,
-        "failed_items": 2,
-        "local_generation_calls": 817,
+        "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/confirmatory_local_hf_llama_8b.json",
+        "source_zip_path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/v9_0_local_hf_llama_8b_final_results.zip",
+        "updated_utc": "2026-11-30T17:02:30.730351+00:00",
+        "sha256": "f10a971dc04f9d23862dcc1ffe9a77186526685eb028bfd0a67b9e6fb384164d",
+        "zip_sha256": "f9b7356dc04bfd85590c398588cb104df05ccd7cbae6df5b95995f3d9044029c",
+        "processed_items": 260,
+        "completed_items": 244,
+        "skipped_items": 11,
+        "failed_items": 5,
+        "local_generation_calls": 1590,
         "skipped_item_ids": [
           "TR_04",
           "TR_30",
           "BE_15",
           "BE_49",
           "DP_01",
-          "DP_05"
+          "DP_05",
+          "DP_31",
+          "EP_02",
+          "EP_04",
+          "EP_21",
+          "ET_10"
         ],
         "failed_item_ids": [
           "TR_24",
-          "BE_17"
+          "BE_17",
+          "DP_38",
+          "EP_31",
+          "ET_24"
         ],
-        "run_status": "in_progress",
-        "complete_pipeline": false
+        "run_status": "completed_with_item_failures",
+        "complete_pipeline": false,
+        "resume_metadata": {
+          "source_sha256": "47d7aa82fb8ffc43e75233dbc47514877cf049a04a4b36a912ff43001dcd0d40",
+          "completed_items_reused": 209,
+          "prior_calls_preserved": 1374,
+          "same_slot_required": true
+        },
+        "previous_archived_checkpoint_sha256": "2aa9bd7786dff55264eac534d3fcba5b49828c9a2ae8e32adfed9f446f2347a1",
+        "item_prefix_match_to_previous_checkpoint": true,
+        "call_prefix_match_to_previous_checkpoint": true,
+        "resume_source_sha256_matches_previous_archive": false
       }
     }
   }

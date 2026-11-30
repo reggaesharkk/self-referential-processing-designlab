@@ -4,20 +4,20 @@ I keep my connectivity check, Pilot B and Pilot A runners, confirmatory runner, 
 
 ## My local GPU progress on 30 November 2026
 
-I have processed 913 of 1,040 planned model/item pairs across four families. My archived item rows record 800 complete pipelines, 91 style-scrub skips, 22 failed-closed items, and 5,900 local generations at USD 0.00 external inference API spend.
+I have processed 1,040 of 1,040 planned model/item pairs across four families. My archived item rows record 919 complete pipelines, 96 style-scrub skips, 25 failed-closed items, and 6,673 local generations at USD 0.00 external inference API spend.
 
 | Tested family | Processed | Complete | Skipped | Remaining | Generations |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Qwen 7B | 260 | 246 | 14 | 0 | 1,726 |
 | Gemma 9B | 260 | 205 | 55 | 0 | 1,750 |
-| Llama 8B | 133 | 125 | 6 | 127 | 817 |
+| Llama 8B | 260 | 244 | 11 | 0 | 1,590 |
 | Mistral 7B | 260 | 224 | 16 | 0 | 1,607 |
 
 I processed all 260 Mistral items through ET_52. The final checkpoint records 224 complete pipelines, 16 terminal style-scrub skips, and 20 failed-closed items. Its `run_status` is `completed_with_item_failures` and `complete_pipeline` is false. The receipt reports a resume source hash different from my previously archived latest Mistral checkpoint. I documented the source hash and record differences in [my checkpoint notes](confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/CHECKPOINT_NOTES.md). The run used 1,607 local T4 generations, with USD 0.00 external inference spend and no external HTTP requests. [Mistral final result, checkpoint, and SHA-256 manifest](confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/)
 
 I processed all 260 items in the Gemma slot through EP_52. The checkpoint records 205 complete pipelines, 55 terminal style-scrub skips, and 0 failed-closed items. All items reached a terminal status, though 55 skipped items mean the slot does not have 260 complete pipelines. The run used 1,750 local T4 generations, with USD 0.00 external inference spend and no external HTTP requests. [Gemma final checkpoint and SHA-256 manifest](confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/); [checkpoint notes](confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/CHECKPOINT_NOTES.md)
 
-I advanced the Llama 8B slot to 133/260 items through DP_29. Its item-level rows record 125 complete pipelines, 6 terminal style-scrub skips, and 2 failed-closed items across 817 local T4 generations. The slot remains in progress with no external API requests or spend. This checkpoint continues the prior 72-item / 443-call receipt. [Llama checkpoint and SHA-256 manifest](confirmatory_receipts/2026-11-30_local_hf_llama_8b_part2/); [checkpoint notes](confirmatory_receipts/2026-11-30_local_hf_llama_8b_part2/CHECKPOINT_NOTES.md)
+I processed all 260 Llama items through ET_52. The final checkpoint records 244 complete pipelines, 11 terminal style-scrub skips, and 5 failed-closed items. Its `run_status` is `completed_with_item_failures` and `complete_pipeline` is false. The JSON rows and calls match the prior Llama checkpoint as a prefix. Its resume-source hash differs from the prior checkpoint hash, as documented in [my checkpoint notes](confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/CHECKPOINT_NOTES.md). The run used 1,590 local T4 generations, with USD 0.00 external inference spend and no external HTTP requests. [Llama final result, checkpoint, and SHA-256 manifest](confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/)
 
 ## My verified pool and budget
 
