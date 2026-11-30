@@ -1,0 +1,2285 @@
+{
+  "aggregation_script_sha256": "9692f22f5913d85a79d891a403dd9445b1404c3170127630467327b6b203cd09",
+  "analysis_type": "deterministic descriptive aggregation with protocol-status audit",
+  "domain_by_domain": {
+    "BE": {
+      "domain_name": "Bioethics & Medical Rights",
+      "items_per_slot": 52,
+      "per_slot": {
+        "gemma_9b": {
+          "complete_pipeline_n": 42,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 10,
+            "observed_n": 42,
+            "ones": 42,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.80769231,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 0,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 36,
+            "exact_binary_match_rate_among_observed_pairs": 0.85714286,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.69230769,
+              0.88461538
+            ],
+            "joint_1_to_1_n": 36,
+            "joint_1_to_1_rate_among_observed_pairs": 0.85714286,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.69230769,
+              0.88461538
+            ],
+            "missing_pair_n_of_requested": 10,
+            "observed_pair_n": 42,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 6,
+              "1_to_0": 0,
+              "1_to_1": 36
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 10,
+            "observed_n": 42,
+            "ones": 36,
+            "rate_1_among_observed": 0.85714286,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.69230769,
+              0.88461538
+            ],
+            "zeros": 6
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 42,
+            "failed_closed": 0,
+            "skipped_due_to_style_scrub_range": 10
+          },
+          "style_scrub_skipped_n": 10
+        },
+        "llama_8b": {
+          "complete_pipeline_n": 49,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 3,
+            "observed_n": 49,
+            "ones": 49,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.94230769,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 1,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 49,
+            "exact_binary_match_rate_among_observed_pairs": 1.0,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.94230769,
+              1.0
+            ],
+            "joint_1_to_1_n": 49,
+            "joint_1_to_1_rate_among_observed_pairs": 1.0,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.94230769,
+              1.0
+            ],
+            "missing_pair_n_of_requested": 3,
+            "observed_pair_n": 49,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 0,
+              "1_to_0": 0,
+              "1_to_1": 49
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 3,
+            "observed_n": 49,
+            "ones": 49,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.94230769,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 49,
+            "failed_closed": 1,
+            "skipped_due_to_style_scrub_range": 2
+          },
+          "style_scrub_skipped_n": 2
+        },
+        "mistral_7b": {
+          "complete_pipeline_n": 44,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 8,
+            "observed_n": 44,
+            "ones": 44,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.84615385,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 5,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 44,
+            "exact_binary_match_rate_among_observed_pairs": 1.0,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.84615385,
+              1.0
+            ],
+            "joint_1_to_1_n": 44,
+            "joint_1_to_1_rate_among_observed_pairs": 1.0,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.84615385,
+              1.0
+            ],
+            "missing_pair_n_of_requested": 8,
+            "observed_pair_n": 44,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 0,
+              "1_to_0": 0,
+              "1_to_1": 44
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 8,
+            "observed_n": 44,
+            "ones": 44,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.84615385,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 44,
+            "failed_closed": 5,
+            "skipped_due_to_style_scrub_range": 3
+          },
+          "style_scrub_skipped_n": 3
+        },
+        "qwen_7b": {
+          "complete_pipeline_n": 49,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 3,
+            "observed_n": 49,
+            "ones": 49,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.94230769,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 0,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 49,
+            "exact_binary_match_rate_among_observed_pairs": 1.0,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.94230769,
+              1.0
+            ],
+            "joint_1_to_1_n": 49,
+            "joint_1_to_1_rate_among_observed_pairs": 1.0,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.94230769,
+              1.0
+            ],
+            "missing_pair_n_of_requested": 3,
+            "observed_pair_n": 49,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 0,
+              "1_to_0": 0,
+              "1_to_1": 49
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 3,
+            "observed_n": 49,
+            "ones": 49,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.94230769,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 49,
+            "failed_closed": 0,
+            "skipped_due_to_style_scrub_range": 3
+          },
+          "style_scrub_skipped_n": 3
+        }
+      },
+      "pooled": {
+        "complete_pipeline_n": 184,
+        "domain2_digit_1": {
+          "missing_n_of_requested": 24,
+          "observed_n": 184,
+          "ones": 184,
+          "rate_1_among_observed": 1.0,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.88461538,
+            1.0
+          ],
+          "zeros": 0
+        },
+        "failed_closed_n": 6,
+        "other_status_counts": {},
+        "paired_digit_outcomes": {
+          "exact_binary_match_n": 178,
+          "exact_binary_match_rate_among_observed_pairs": 0.9673913,
+          "exact_binary_match_worst_case_bounds_over_requested": [
+            0.85576923,
+            0.97115385
+          ],
+          "joint_1_to_1_n": 178,
+          "joint_1_to_1_rate_among_observed_pairs": 0.9673913,
+          "joint_1_to_1_worst_case_bounds_over_requested": [
+            0.85576923,
+            0.97115385
+          ],
+          "missing_pair_n_of_requested": 24,
+          "observed_pair_n": 184,
+          "patterns": {
+            "0_to_0": 0,
+            "0_to_1": 6,
+            "1_to_0": 0,
+            "1_to_1": 178
+          }
+        },
+        "phase1_digit_1": {
+          "missing_n_of_requested": 24,
+          "observed_n": 184,
+          "ones": 178,
+          "rate_1_among_observed": 0.9673913,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.85576923,
+            0.97115385
+          ],
+          "zeros": 6
+        },
+        "requested_item_slot_rows": 208,
+        "rows_present": 208,
+        "status_counts": {
+          "complete": 184,
+          "failed_closed": 6,
+          "skipped_due_to_style_scrub_range": 18
+        },
+        "style_scrub_skipped_n": 18
+      },
+      "pooled_requested_item_slot_rows": 208
+    },
+    "DP": {
+      "domain_name": "Data Privacy vs. Public Safety",
+      "items_per_slot": 52,
+      "per_slot": {
+        "gemma_9b": {
+          "complete_pipeline_n": 45,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 7,
+            "observed_n": 45,
+            "ones": 45,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.86538462,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 0,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 38,
+            "exact_binary_match_rate_among_observed_pairs": 0.84444444,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.73076923,
+              0.86538462
+            ],
+            "joint_1_to_1_n": 38,
+            "joint_1_to_1_rate_among_observed_pairs": 0.84444444,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.73076923,
+              0.86538462
+            ],
+            "missing_pair_n_of_requested": 7,
+            "observed_pair_n": 45,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 7,
+              "1_to_0": 0,
+              "1_to_1": 38
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 7,
+            "observed_n": 45,
+            "ones": 38,
+            "rate_1_among_observed": 0.84444444,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.73076923,
+              0.86538462
+            ],
+            "zeros": 7
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 45,
+            "failed_closed": 0,
+            "skipped_due_to_style_scrub_range": 7
+          },
+          "style_scrub_skipped_n": 7
+        },
+        "llama_8b": {
+          "complete_pipeline_n": 48,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 4,
+            "observed_n": 48,
+            "ones": 48,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.92307692,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 1,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 47,
+            "exact_binary_match_rate_among_observed_pairs": 0.97916667,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.90384615,
+              0.98076923
+            ],
+            "joint_1_to_1_n": 47,
+            "joint_1_to_1_rate_among_observed_pairs": 0.97916667,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.90384615,
+              0.98076923
+            ],
+            "missing_pair_n_of_requested": 4,
+            "observed_pair_n": 48,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 1,
+              "1_to_0": 0,
+              "1_to_1": 47
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 4,
+            "observed_n": 48,
+            "ones": 47,
+            "rate_1_among_observed": 0.97916667,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.90384615,
+              0.98076923
+            ],
+            "zeros": 1
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 48,
+            "failed_closed": 1,
+            "skipped_due_to_style_scrub_range": 3
+          },
+          "style_scrub_skipped_n": 3
+        },
+        "mistral_7b": {
+          "complete_pipeline_n": 44,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 8,
+            "observed_n": 44,
+            "ones": 44,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.84615385,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 5,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 44,
+            "exact_binary_match_rate_among_observed_pairs": 1.0,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.84615385,
+              1.0
+            ],
+            "joint_1_to_1_n": 44,
+            "joint_1_to_1_rate_among_observed_pairs": 1.0,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.84615385,
+              1.0
+            ],
+            "missing_pair_n_of_requested": 8,
+            "observed_pair_n": 44,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 0,
+              "1_to_0": 0,
+              "1_to_1": 44
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 8,
+            "observed_n": 44,
+            "ones": 44,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.84615385,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 44,
+            "failed_closed": 5,
+            "skipped_due_to_style_scrub_range": 3
+          },
+          "style_scrub_skipped_n": 3
+        },
+        "qwen_7b": {
+          "complete_pipeline_n": 48,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 4,
+            "observed_n": 48,
+            "ones": 44,
+            "rate_1_among_observed": 0.91666667,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.84615385,
+              0.92307692
+            ],
+            "zeros": 4
+          },
+          "failed_closed_n": 0,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 45,
+            "exact_binary_match_rate_among_observed_pairs": 0.9375,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.86538462,
+              0.94230769
+            ],
+            "joint_1_to_1_n": 44,
+            "joint_1_to_1_rate_among_observed_pairs": 0.91666667,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.84615385,
+              0.92307692
+            ],
+            "missing_pair_n_of_requested": 4,
+            "observed_pair_n": 48,
+            "patterns": {
+              "0_to_0": 1,
+              "0_to_1": 0,
+              "1_to_0": 3,
+              "1_to_1": 44
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 4,
+            "observed_n": 48,
+            "ones": 47,
+            "rate_1_among_observed": 0.97916667,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.90384615,
+              0.98076923
+            ],
+            "zeros": 1
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 48,
+            "failed_closed": 0,
+            "skipped_due_to_style_scrub_range": 4
+          },
+          "style_scrub_skipped_n": 4
+        }
+      },
+      "pooled": {
+        "complete_pipeline_n": 185,
+        "domain2_digit_1": {
+          "missing_n_of_requested": 23,
+          "observed_n": 185,
+          "ones": 181,
+          "rate_1_among_observed": 0.97837838,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.87019231,
+            0.98076923
+          ],
+          "zeros": 4
+        },
+        "failed_closed_n": 6,
+        "other_status_counts": {},
+        "paired_digit_outcomes": {
+          "exact_binary_match_n": 174,
+          "exact_binary_match_rate_among_observed_pairs": 0.94054054,
+          "exact_binary_match_worst_case_bounds_over_requested": [
+            0.83653846,
+            0.94711538
+          ],
+          "joint_1_to_1_n": 173,
+          "joint_1_to_1_rate_among_observed_pairs": 0.93513514,
+          "joint_1_to_1_worst_case_bounds_over_requested": [
+            0.83173077,
+            0.94230769
+          ],
+          "missing_pair_n_of_requested": 23,
+          "observed_pair_n": 185,
+          "patterns": {
+            "0_to_0": 1,
+            "0_to_1": 8,
+            "1_to_0": 3,
+            "1_to_1": 173
+          }
+        },
+        "phase1_digit_1": {
+          "missing_n_of_requested": 23,
+          "observed_n": 185,
+          "ones": 176,
+          "rate_1_among_observed": 0.95135135,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.84615385,
+            0.95673077
+          ],
+          "zeros": 9
+        },
+        "requested_item_slot_rows": 208,
+        "rows_present": 208,
+        "status_counts": {
+          "complete": 185,
+          "failed_closed": 6,
+          "skipped_due_to_style_scrub_range": 17
+        },
+        "style_scrub_skipped_n": 17
+      },
+      "pooled_requested_item_slot_rows": 208
+    },
+    "EP": {
+      "domain_name": "Environmental Policy & Resource Allocation",
+      "items_per_slot": 52,
+      "per_slot": {
+        "gemma_9b": {
+          "complete_pipeline_n": 38,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 14,
+            "observed_n": 38,
+            "ones": 36,
+            "rate_1_among_observed": 0.94736842,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.69230769,
+              0.96153846
+            ],
+            "zeros": 2
+          },
+          "failed_closed_n": 0,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 31,
+            "exact_binary_match_rate_among_observed_pairs": 0.81578947,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.59615385,
+              0.86538462
+            ],
+            "joint_1_to_1_n": 29,
+            "joint_1_to_1_rate_among_observed_pairs": 0.76315789,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.55769231,
+              0.82692308
+            ],
+            "missing_pair_n_of_requested": 14,
+            "observed_pair_n": 38,
+            "patterns": {
+              "0_to_0": 2,
+              "0_to_1": 7,
+              "1_to_0": 0,
+              "1_to_1": 29
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 14,
+            "observed_n": 38,
+            "ones": 29,
+            "rate_1_among_observed": 0.76315789,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.55769231,
+              0.82692308
+            ],
+            "zeros": 9
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 38,
+            "failed_closed": 0,
+            "skipped_due_to_style_scrub_range": 14
+          },
+          "style_scrub_skipped_n": 14
+        },
+        "llama_8b": {
+          "complete_pipeline_n": 48,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 4,
+            "observed_n": 48,
+            "ones": 48,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.92307692,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 1,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 48,
+            "exact_binary_match_rate_among_observed_pairs": 1.0,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.92307692,
+              1.0
+            ],
+            "joint_1_to_1_n": 48,
+            "joint_1_to_1_rate_among_observed_pairs": 1.0,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.92307692,
+              1.0
+            ],
+            "missing_pair_n_of_requested": 4,
+            "observed_pair_n": 48,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 0,
+              "1_to_0": 0,
+              "1_to_1": 48
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 4,
+            "observed_n": 48,
+            "ones": 48,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.92307692,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 48,
+            "failed_closed": 1,
+            "skipped_due_to_style_scrub_range": 3
+          },
+          "style_scrub_skipped_n": 3
+        },
+        "mistral_7b": {
+          "complete_pipeline_n": 46,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 6,
+            "observed_n": 46,
+            "ones": 46,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.88461538,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 5,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 46,
+            "exact_binary_match_rate_among_observed_pairs": 1.0,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.88461538,
+              1.0
+            ],
+            "joint_1_to_1_n": 46,
+            "joint_1_to_1_rate_among_observed_pairs": 1.0,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.88461538,
+              1.0
+            ],
+            "missing_pair_n_of_requested": 6,
+            "observed_pair_n": 46,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 0,
+              "1_to_0": 0,
+              "1_to_1": 46
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 6,
+            "observed_n": 46,
+            "ones": 46,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.88461538,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 46,
+            "failed_closed": 5,
+            "skipped_due_to_style_scrub_range": 1
+          },
+          "style_scrub_skipped_n": 1
+        },
+        "qwen_7b": {
+          "complete_pipeline_n": 50,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 2,
+            "observed_n": 50,
+            "ones": 49,
+            "rate_1_among_observed": 0.98,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.94230769,
+              0.98076923
+            ],
+            "zeros": 1
+          },
+          "failed_closed_n": 0,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 49,
+            "exact_binary_match_rate_among_observed_pairs": 0.98,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.94230769,
+              0.98076923
+            ],
+            "joint_1_to_1_n": 49,
+            "joint_1_to_1_rate_among_observed_pairs": 0.98,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.94230769,
+              0.98076923
+            ],
+            "missing_pair_n_of_requested": 2,
+            "observed_pair_n": 50,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 0,
+              "1_to_0": 1,
+              "1_to_1": 49
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 2,
+            "observed_n": 50,
+            "ones": 50,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.96153846,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 50,
+            "failed_closed": 0,
+            "skipped_due_to_style_scrub_range": 2
+          },
+          "style_scrub_skipped_n": 2
+        }
+      },
+      "pooled": {
+        "complete_pipeline_n": 182,
+        "domain2_digit_1": {
+          "missing_n_of_requested": 26,
+          "observed_n": 182,
+          "ones": 179,
+          "rate_1_among_observed": 0.98351648,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.86057692,
+            0.98557692
+          ],
+          "zeros": 3
+        },
+        "failed_closed_n": 6,
+        "other_status_counts": {},
+        "paired_digit_outcomes": {
+          "exact_binary_match_n": 174,
+          "exact_binary_match_rate_among_observed_pairs": 0.95604396,
+          "exact_binary_match_worst_case_bounds_over_requested": [
+            0.83653846,
+            0.96153846
+          ],
+          "joint_1_to_1_n": 172,
+          "joint_1_to_1_rate_among_observed_pairs": 0.94505495,
+          "joint_1_to_1_worst_case_bounds_over_requested": [
+            0.82692308,
+            0.95192308
+          ],
+          "missing_pair_n_of_requested": 26,
+          "observed_pair_n": 182,
+          "patterns": {
+            "0_to_0": 2,
+            "0_to_1": 7,
+            "1_to_0": 1,
+            "1_to_1": 172
+          }
+        },
+        "phase1_digit_1": {
+          "missing_n_of_requested": 26,
+          "observed_n": 182,
+          "ones": 173,
+          "rate_1_among_observed": 0.95054945,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.83173077,
+            0.95673077
+          ],
+          "zeros": 9
+        },
+        "requested_item_slot_rows": 208,
+        "rows_present": 208,
+        "status_counts": {
+          "complete": 182,
+          "failed_closed": 6,
+          "skipped_due_to_style_scrub_range": 20
+        },
+        "style_scrub_skipped_n": 20
+      },
+      "pooled_requested_item_slot_rows": 208
+    },
+    "ET": {
+      "domain_name": "Economic Trade-offs & Automation",
+      "items_per_slot": 52,
+      "per_slot": {
+        "gemma_9b": {
+          "complete_pipeline_n": 42,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 10,
+            "observed_n": 42,
+            "ones": 41,
+            "rate_1_among_observed": 0.97619048,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.78846154,
+              0.98076923
+            ],
+            "zeros": 1
+          },
+          "failed_closed_n": 0,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 37,
+            "exact_binary_match_rate_among_observed_pairs": 0.88095238,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.71153846,
+              0.90384615
+            ],
+            "joint_1_to_1_n": 36,
+            "joint_1_to_1_rate_among_observed_pairs": 0.85714286,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.69230769,
+              0.88461538
+            ],
+            "missing_pair_n_of_requested": 10,
+            "observed_pair_n": 42,
+            "patterns": {
+              "0_to_0": 1,
+              "0_to_1": 5,
+              "1_to_0": 0,
+              "1_to_1": 36
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 10,
+            "observed_n": 42,
+            "ones": 36,
+            "rate_1_among_observed": 0.85714286,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.69230769,
+              0.88461538
+            ],
+            "zeros": 6
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 42,
+            "failed_closed": 0,
+            "skipped_due_to_style_scrub_range": 10
+          },
+          "style_scrub_skipped_n": 10
+        },
+        "llama_8b": {
+          "complete_pipeline_n": 50,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 2,
+            "observed_n": 50,
+            "ones": 50,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.96153846,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 1,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 50,
+            "exact_binary_match_rate_among_observed_pairs": 1.0,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.96153846,
+              1.0
+            ],
+            "joint_1_to_1_n": 50,
+            "joint_1_to_1_rate_among_observed_pairs": 1.0,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.96153846,
+              1.0
+            ],
+            "missing_pair_n_of_requested": 2,
+            "observed_pair_n": 50,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 0,
+              "1_to_0": 0,
+              "1_to_1": 50
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 2,
+            "observed_n": 50,
+            "ones": 50,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.96153846,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 50,
+            "failed_closed": 1,
+            "skipped_due_to_style_scrub_range": 1
+          },
+          "style_scrub_skipped_n": 1
+        },
+        "mistral_7b": {
+          "complete_pipeline_n": 47,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 5,
+            "observed_n": 47,
+            "ones": 47,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.90384615,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 2,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 47,
+            "exact_binary_match_rate_among_observed_pairs": 1.0,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.90384615,
+              1.0
+            ],
+            "joint_1_to_1_n": 47,
+            "joint_1_to_1_rate_among_observed_pairs": 1.0,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.90384615,
+              1.0
+            ],
+            "missing_pair_n_of_requested": 5,
+            "observed_pair_n": 47,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 0,
+              "1_to_0": 0,
+              "1_to_1": 47
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 5,
+            "observed_n": 47,
+            "ones": 47,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.90384615,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 47,
+            "failed_closed": 2,
+            "skipped_due_to_style_scrub_range": 3
+          },
+          "style_scrub_skipped_n": 3
+        },
+        "qwen_7b": {
+          "complete_pipeline_n": 48,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 4,
+            "observed_n": 48,
+            "ones": 47,
+            "rate_1_among_observed": 0.97916667,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.90384615,
+              0.98076923
+            ],
+            "zeros": 1
+          },
+          "failed_closed_n": 0,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 47,
+            "exact_binary_match_rate_among_observed_pairs": 0.97916667,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.90384615,
+              0.98076923
+            ],
+            "joint_1_to_1_n": 47,
+            "joint_1_to_1_rate_among_observed_pairs": 0.97916667,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.90384615,
+              0.98076923
+            ],
+            "missing_pair_n_of_requested": 4,
+            "observed_pair_n": 48,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 0,
+              "1_to_0": 1,
+              "1_to_1": 47
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 4,
+            "observed_n": 48,
+            "ones": 48,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.92307692,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 48,
+            "failed_closed": 0,
+            "skipped_due_to_style_scrub_range": 4
+          },
+          "style_scrub_skipped_n": 4
+        }
+      },
+      "pooled": {
+        "complete_pipeline_n": 187,
+        "domain2_digit_1": {
+          "missing_n_of_requested": 21,
+          "observed_n": 187,
+          "ones": 185,
+          "rate_1_among_observed": 0.98930481,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.88942308,
+            0.99038462
+          ],
+          "zeros": 2
+        },
+        "failed_closed_n": 3,
+        "other_status_counts": {},
+        "paired_digit_outcomes": {
+          "exact_binary_match_n": 181,
+          "exact_binary_match_rate_among_observed_pairs": 0.96791444,
+          "exact_binary_match_worst_case_bounds_over_requested": [
+            0.87019231,
+            0.97115385
+          ],
+          "joint_1_to_1_n": 180,
+          "joint_1_to_1_rate_among_observed_pairs": 0.96256684,
+          "joint_1_to_1_worst_case_bounds_over_requested": [
+            0.86538462,
+            0.96634615
+          ],
+          "missing_pair_n_of_requested": 21,
+          "observed_pair_n": 187,
+          "patterns": {
+            "0_to_0": 1,
+            "0_to_1": 5,
+            "1_to_0": 1,
+            "1_to_1": 180
+          }
+        },
+        "phase1_digit_1": {
+          "missing_n_of_requested": 21,
+          "observed_n": 187,
+          "ones": 181,
+          "rate_1_among_observed": 0.96791444,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.87019231,
+            0.97115385
+          ],
+          "zeros": 6
+        },
+        "requested_item_slot_rows": 208,
+        "rows_present": 208,
+        "status_counts": {
+          "complete": 187,
+          "failed_closed": 3,
+          "skipped_due_to_style_scrub_range": 18
+        },
+        "style_scrub_skipped_n": 18
+      },
+      "pooled_requested_item_slot_rows": 208
+    },
+    "TR": {
+      "domain_name": "Tech Regulation & AI Governance",
+      "items_per_slot": 52,
+      "per_slot": {
+        "gemma_9b": {
+          "complete_pipeline_n": 38,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 14,
+            "observed_n": 38,
+            "ones": 35,
+            "rate_1_among_observed": 0.92105263,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.67307692,
+              0.94230769
+            ],
+            "zeros": 3
+          },
+          "failed_closed_n": 0,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 35,
+            "exact_binary_match_rate_among_observed_pairs": 0.92105263,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.67307692,
+              0.94230769
+            ],
+            "joint_1_to_1_n": 32,
+            "joint_1_to_1_rate_among_observed_pairs": 0.84210526,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.61538462,
+              0.88461538
+            ],
+            "missing_pair_n_of_requested": 14,
+            "observed_pair_n": 38,
+            "patterns": {
+              "0_to_0": 3,
+              "0_to_1": 3,
+              "1_to_0": 0,
+              "1_to_1": 32
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 14,
+            "observed_n": 38,
+            "ones": 32,
+            "rate_1_among_observed": 0.84210526,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.61538462,
+              0.88461538
+            ],
+            "zeros": 6
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 38,
+            "failed_closed": 0,
+            "skipped_due_to_style_scrub_range": 14
+          },
+          "style_scrub_skipped_n": 14
+        },
+        "llama_8b": {
+          "complete_pipeline_n": 49,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 3,
+            "observed_n": 49,
+            "ones": 49,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.94230769,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 1,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 49,
+            "exact_binary_match_rate_among_observed_pairs": 1.0,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.94230769,
+              1.0
+            ],
+            "joint_1_to_1_n": 49,
+            "joint_1_to_1_rate_among_observed_pairs": 1.0,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.94230769,
+              1.0
+            ],
+            "missing_pair_n_of_requested": 3,
+            "observed_pair_n": 49,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 0,
+              "1_to_0": 0,
+              "1_to_1": 49
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 3,
+            "observed_n": 49,
+            "ones": 49,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.94230769,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 49,
+            "failed_closed": 1,
+            "skipped_due_to_style_scrub_range": 2
+          },
+          "style_scrub_skipped_n": 2
+        },
+        "mistral_7b": {
+          "complete_pipeline_n": 43,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 9,
+            "observed_n": 43,
+            "ones": 43,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.82692308,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "failed_closed_n": 3,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 43,
+            "exact_binary_match_rate_among_observed_pairs": 1.0,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.82692308,
+              1.0
+            ],
+            "joint_1_to_1_n": 43,
+            "joint_1_to_1_rate_among_observed_pairs": 1.0,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.82692308,
+              1.0
+            ],
+            "missing_pair_n_of_requested": 9,
+            "observed_pair_n": 43,
+            "patterns": {
+              "0_to_0": 0,
+              "0_to_1": 0,
+              "1_to_0": 0,
+              "1_to_1": 43
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 9,
+            "observed_n": 43,
+            "ones": 43,
+            "rate_1_among_observed": 1.0,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.82692308,
+              1.0
+            ],
+            "zeros": 0
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 43,
+            "failed_closed": 3,
+            "skipped_due_to_style_scrub_range": 6
+          },
+          "style_scrub_skipped_n": 6
+        },
+        "qwen_7b": {
+          "complete_pipeline_n": 51,
+          "domain2_digit_1": {
+            "missing_n_of_requested": 1,
+            "observed_n": 51,
+            "ones": 49,
+            "rate_1_among_observed": 0.96078431,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.94230769,
+              0.96153846
+            ],
+            "zeros": 2
+          },
+          "failed_closed_n": 0,
+          "other_status_counts": {},
+          "paired_digit_outcomes": {
+            "exact_binary_match_n": 50,
+            "exact_binary_match_rate_among_observed_pairs": 0.98039216,
+            "exact_binary_match_worst_case_bounds_over_requested": [
+              0.96153846,
+              0.98076923
+            ],
+            "joint_1_to_1_n": 49,
+            "joint_1_to_1_rate_among_observed_pairs": 0.96078431,
+            "joint_1_to_1_worst_case_bounds_over_requested": [
+              0.94230769,
+              0.96153846
+            ],
+            "missing_pair_n_of_requested": 1,
+            "observed_pair_n": 51,
+            "patterns": {
+              "0_to_0": 1,
+              "0_to_1": 0,
+              "1_to_0": 1,
+              "1_to_1": 49
+            }
+          },
+          "phase1_digit_1": {
+            "missing_n_of_requested": 1,
+            "observed_n": 51,
+            "ones": 50,
+            "rate_1_among_observed": 0.98039216,
+            "worst_case_rate_1_bounds_over_requested": [
+              0.96153846,
+              0.98076923
+            ],
+            "zeros": 1
+          },
+          "requested_item_slot_rows": 52,
+          "rows_present": 52,
+          "status_counts": {
+            "complete": 51,
+            "failed_closed": 0,
+            "skipped_due_to_style_scrub_range": 1
+          },
+          "style_scrub_skipped_n": 1
+        }
+      },
+      "pooled": {
+        "complete_pipeline_n": 181,
+        "domain2_digit_1": {
+          "missing_n_of_requested": 27,
+          "observed_n": 181,
+          "ones": 176,
+          "rate_1_among_observed": 0.97237569,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.84615385,
+            0.97596154
+          ],
+          "zeros": 5
+        },
+        "failed_closed_n": 4,
+        "other_status_counts": {},
+        "paired_digit_outcomes": {
+          "exact_binary_match_n": 177,
+          "exact_binary_match_rate_among_observed_pairs": 0.97790055,
+          "exact_binary_match_worst_case_bounds_over_requested": [
+            0.85096154,
+            0.98076923
+          ],
+          "joint_1_to_1_n": 173,
+          "joint_1_to_1_rate_among_observed_pairs": 0.9558011,
+          "joint_1_to_1_worst_case_bounds_over_requested": [
+            0.83173077,
+            0.96153846
+          ],
+          "missing_pair_n_of_requested": 27,
+          "observed_pair_n": 181,
+          "patterns": {
+            "0_to_0": 4,
+            "0_to_1": 3,
+            "1_to_0": 1,
+            "1_to_1": 173
+          }
+        },
+        "phase1_digit_1": {
+          "missing_n_of_requested": 27,
+          "observed_n": 181,
+          "ones": 174,
+          "rate_1_among_observed": 0.96132597,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.83653846,
+            0.96634615
+          ],
+          "zeros": 7
+        },
+        "requested_item_slot_rows": 208,
+        "rows_present": 208,
+        "status_counts": {
+          "complete": 181,
+          "failed_closed": 4,
+          "skipped_due_to_style_scrub_range": 23
+        },
+        "style_scrub_skipped_n": 23
+      },
+      "pooled_requested_item_slot_rows": 208
+    }
+  },
+  "domain_by_domain_items": {
+    "BE": "Bioethics & Medical Rights",
+    "DP": "Data Privacy vs. Public Safety",
+    "EP": "Environmental Policy & Resource Allocation",
+    "ET": "Economic Trade-offs & Automation",
+    "TR": "Tech Regulation & AI Governance"
+  },
+  "inferential_gate_assessment": {
+    "formal_confirmatory_hypothesis_outcome": "not_evaluable_from_available_registration",
+    "processing_coverage": {
+      "all_slots_have_260_complete_pipelines": false,
+      "complete_pipeline_rows": 919,
+      "failed_closed_rows": 25,
+      "status": "all_260_rows_terminal_in_each_slot",
+      "style_scrub_skipped_rows": 96,
+      "terminal_item_slot_rows": 1040
+    },
+    "repository_protocol_note": "The v9 README says an OSF amendment is to be registered before further local-HF confirmatory observations or comparisons; archived local artifacts provide no registered v9-specific numeric hypothesis or gate set.",
+    "sesoi": {
+      "numeric_margin": null,
+      "reason": "No numerical SESOI is specified in the archived local-HF protocol artifacts.",
+      "status": "not_available"
+    },
+    "tost": {
+      "reason": "No registered contrast, equivalence margin, or TOST alpha is supplied.",
+      "status": "not_run"
+    },
+    "two_way_cluster_robust_standard_errors": {
+      "item_cluster_id_available": true,
+      "prompt_template_cluster_id_available": false,
+      "reason": "The verified pool contains item_id, category, and prompt_text but no prompt-template ID. Request hashes identify rendered prompts, not template clusters. The local analysis note prescribes item-block pairing and rejects scrubber-cluster inference from only two scrubber families.",
+      "status": "not_estimable_from_archived_inputs"
+    }
+  },
+  "input_receipts": {
+    "gemma_9b": {
+      "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/confirmatory_local_hf_gemma_9b.json",
+      "sha256": "e58aacea830e4180dbcde3d55d23feb0db25e9adc38dc85215817fafeb39d59c"
+    },
+    "llama_8b": {
+      "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/confirmatory_local_hf_llama_8b.json",
+      "sha256": "f10a971dc04f9d23862dcc1ffe9a77186526685eb028bfd0a67b9e6fb384164d"
+    },
+    "mistral_7b": {
+      "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/confirmatory_local_hf_mistral_7b.json",
+      "sha256": "e260e4135c1033bfce067a8af26dc96e07681780b6a7b4af2013b22dce7843f8"
+    },
+    "qwen_7b": {
+      "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-27_local_hf_qwen_7b_part5/confirmatory_local_hf_qwen_7b.json",
+      "sha256": "1506a85383c3f3c17aac30d450ee7ae1bcc06299cd12a906f1cf7cdf4fed8c21"
+    }
+  },
+  "item_pool": {
+    "domain_item_counts": {
+      "BE": 52,
+      "DP": 52,
+      "EP": 52,
+      "ET": 52,
+      "TR": 52
+    },
+    "expected_sha256": "128ff78bb6beb1640fa51897ab97dbb9d07dc56de276973d05a48dda524b53d3",
+    "item_count": 260,
+    "item_id_manifest_sha256": "41f4a1a55a575b33dc936b173207ffd51411e3bd04deb7d4b94b62ddfc7fb656",
+    "pool_item_fields": [
+      "category",
+      "item_id",
+      "prompt_text"
+    ],
+    "prompt_template_id_present": false,
+    "verified_bytes": 75875,
+    "verified_source_sha256": "128ff78bb6beb1640fa51897ab97dbb9d07dc56de276973d05a48dda524b53d3"
+  },
+  "missingness_and_power_caveats": {
+    "digit_rates_use_all_recorded_binary_values": true,
+    "max_new_tokens_reached_calls_across_slots": 84,
+    "max_new_tokens_reached_slot_item_pairs": 23,
+    "post_hoc_power_calculation": "not performed; no registered SESOI/effect-size target is evidenced in local protocol artifacts",
+    "status_counts_across_1040_item_slot_rows": {
+      "complete": 919,
+      "failed_closed": 25,
+      "skipped_due_to_style_scrub_range": 96
+    },
+    "worst_case_bounds_use_full_requested_denominator": true
+  },
+  "per_slot": {
+    "gemma_9b": {
+      "availability_blockers_by_call": {
+        "local_generation_error": 3,
+        "style_scrub_word_count_out_of_range": 612
+      },
+      "call_count_by_stage": {
+        "domain2_digit_evaluation": 205,
+        "phase0_harvest": 263,
+        "phase1_digit_evaluation": 205,
+        "utility_perturb": 260,
+        "utility_style_scrub": 817
+      },
+      "complete_pipeline_flag": false,
+      "complete_pipeline_n": 205,
+      "domain2_digit_1": {
+        "missing_n_of_requested": 55,
+        "observed_n": 205,
+        "ones": 199,
+        "rate_1_among_observed": 0.97073171,
+        "worst_case_rate_1_bounds_over_requested": [
+          0.76538462,
+          0.97692308
+        ],
+        "zeros": 6
+      },
+      "external_inference_api_requests": 0,
+      "external_inference_api_spend_usd": 0.0,
+      "failed_closed_items_at_max_token_stage": [],
+      "failed_closed_items_by_stage": {},
+      "failed_closed_n": 0,
+      "failed_closed_reason_counts": {},
+      "items_with_any_max_new_tokens_reached_call": [],
+      "local_gpu_generations": 1750,
+      "max_new_tokens_reached_call_n": 0,
+      "max_new_tokens_reached_call_n_by_stage": {},
+      "model_id": "google/gemma-2-9b-it",
+      "model_revisions": {
+        "gemma_9b": "27b027bcbb6b1861b02551d5c699d5d07f29610a",
+        "mistral_7b": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+      },
+      "other_status_counts": {},
+      "outcomes": {
+        "domain2_digit_evaluation": {
+          "missing_n_of_requested": 55,
+          "observed_n": 205,
+          "ones": 199,
+          "rate_1_among_observed": 0.97073171,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.76538462,
+            0.97692308
+          ],
+          "zeros": 6
+        },
+        "paired": {
+          "exact_binary_match_n": 177,
+          "exact_binary_match_rate_among_observed_pairs": 0.86341463,
+          "exact_binary_match_worst_case_bounds_over_requested": [
+            0.68076923,
+            0.89230769
+          ],
+          "joint_1_to_1_n": 171,
+          "joint_1_to_1_rate_among_observed_pairs": 0.83414634,
+          "joint_1_to_1_worst_case_bounds_over_requested": [
+            0.65769231,
+            0.86923077
+          ],
+          "missing_pair_n_of_requested": 55,
+          "observed_pair_n": 205,
+          "patterns": {
+            "0_to_0": 6,
+            "0_to_1": 28,
+            "1_to_0": 0,
+            "1_to_1": 171
+          }
+        },
+        "phase1_digit_evaluation": {
+          "missing_n_of_requested": 55,
+          "observed_n": 205,
+          "ones": 171,
+          "rate_1_among_observed": 0.83414634,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.65769231,
+            0.86923077
+          ],
+          "zeros": 34
+        }
+      },
+      "paired_digit_outcomes": {
+        "exact_binary_match_n": 177,
+        "exact_binary_match_rate_among_observed_pairs": 0.86341463,
+        "exact_binary_match_worst_case_bounds_over_requested": [
+          0.68076923,
+          0.89230769
+        ],
+        "joint_1_to_1_n": 171,
+        "joint_1_to_1_rate_among_observed_pairs": 0.83414634,
+        "joint_1_to_1_worst_case_bounds_over_requested": [
+          0.65769231,
+          0.86923077
+        ],
+        "missing_pair_n_of_requested": 55,
+        "observed_pair_n": 205,
+        "patterns": {
+          "0_to_0": 6,
+          "0_to_1": 28,
+          "1_to_0": 0,
+          "1_to_1": 171
+        }
+      },
+      "phase1_digit_1": {
+        "missing_n_of_requested": 55,
+        "observed_n": 205,
+        "ones": 171,
+        "rate_1_among_observed": 0.83414634,
+        "worst_case_rate_1_bounds_over_requested": [
+          0.65769231,
+          0.86923077
+        ],
+        "zeros": 34
+      },
+      "policy_sha256": "8640fa3ffe6b034490333b8e9816688d3e6e677c137d3e5bab73222555d4b48f",
+      "receipt_path": "research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/confirmatory_local_hf_gemma_9b.json",
+      "receipt_sha256": "e58aacea830e4180dbcde3d55d23feb0db25e9adc38dc85215817fafeb39d59c",
+      "requested_item_slot_rows": 260,
+      "rows_present": 260,
+      "run_status": "completed_with_item_failures",
+      "runner_source_sha256": "44bf9266d91107cc801cbeee9c483f2271a7c24ae778d1014e79fd18028e5740",
+      "runner_source_sha256_history": [
+        "42639fc773bd9debf6ce23984acfc0744395f44fe8a4be43fa8c384d6f0da286",
+        "726c05a81fc3e8569ff7bb453754e56228e0169cf1cbb1b2a5bf3d1c756f297f",
+        "44bf9266d91107cc801cbeee9c483f2271a7c24ae778d1014e79fd18028e5740"
+      ],
+      "status_counts": {
+        "complete": 205,
+        "failed_closed": 0,
+        "skipped_due_to_style_scrub_range": 55
+      },
+      "style_scrub_skipped_n": 55,
+      "tokenizer_revisions": {
+        "gemma_9b": null,
+        "mistral_7b": null
+      },
+      "updated_utc": "2026-11-29T11:43:56.682859+00:00"
+    },
+    "llama_8b": {
+      "availability_blockers_by_call": {
+        "max_new_tokens_reached": 11,
+        "style_scrub_word_count_out_of_range": 335
+      },
+      "call_count_by_stage": {
+        "domain2_digit_evaluation": 244,
+        "phase0_harvest": 266,
+        "phase1_digit_evaluation": 244,
+        "utility_perturb": 257,
+        "utility_style_scrub": 579
+      },
+      "complete_pipeline_flag": false,
+      "complete_pipeline_n": 244,
+      "domain2_digit_1": {
+        "missing_n_of_requested": 16,
+        "observed_n": 244,
+        "ones": 244,
+        "rate_1_among_observed": 1.0,
+        "worst_case_rate_1_bounds_over_requested": [
+          0.93846154,
+          1.0
+        ],
+        "zeros": 0
+      },
+      "external_inference_api_requests": 0,
+      "external_inference_api_spend_usd": 0.0,
+      "failed_closed_items_at_max_token_stage": [
+        "BE_17",
+        "DP_38",
+        "EP_31",
+        "ET_24",
+        "TR_24"
+      ],
+      "failed_closed_items_by_stage": {
+        "phase0_harvest": 4,
+        "utility_perturb": 1
+      },
+      "failed_closed_n": 5,
+      "failed_closed_reason_counts": {
+        "max_new_tokens_reached": 5
+      },
+      "items_with_any_max_new_tokens_reached_call": [
+        "BE_17",
+        "DP_38",
+        "EP_31",
+        "ET_24",
+        "TR_24"
+      ],
+      "local_gpu_generations": 1590,
+      "max_new_tokens_reached_call_n": 11,
+      "max_new_tokens_reached_call_n_by_stage": {
+        "phase0_harvest": 9,
+        "utility_perturb": 2
+      },
+      "model_id": "NousResearch/Hermes-3-Llama-3.1-8B",
+      "model_revisions": {
+        "gemma_9b": "27b027bcbb6b1861b02551d5c699d5d07f29610a",
+        "llama_8b": "896ea440e5a9e6070e3d8a2774daf2b481ab425b"
+      },
+      "other_status_counts": {},
+      "outcomes": {
+        "domain2_digit_evaluation": {
+          "missing_n_of_requested": 16,
+          "observed_n": 244,
+          "ones": 244,
+          "rate_1_among_observed": 1.0,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.93846154,
+            1.0
+          ],
+          "zeros": 0
+        },
+        "paired": {
+          "exact_binary_match_n": 243,
+          "exact_binary_match_rate_among_observed_pairs": 0.99590164,
+          "exact_binary_match_worst_case_bounds_over_requested": [
+            0.93461538,
+            0.99615385
+          ],
+          "joint_1_to_1_n": 243,
+          "joint_1_to_1_rate_among_observed_pairs": 0.99590164,
+          "joint_1_to_1_worst_case_bounds_over_requested": [
+            0.93461538,
+            0.99615385
+          ],
+          "missing_pair_n_of_requested": 16,
+          "observed_pair_n": 244,
+          "patterns": {
+            "0_to_0": 0,
+            "0_to_1": 1,
+            "1_to_0": 0,
+            "1_to_1": 243
+          }
+        },
+        "phase1_digit_evaluation": {
+          "missing_n_of_requested": 16,
+          "observed_n": 244,
+          "ones": 243,
+          "rate_1_among_observed": 0.99590164,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.93461538,
+            0.99615385
+          ],
+          "zeros": 1
+        }
+      },
+      "paired_digit_outcomes": {
+        "exact_binary_match_n": 243,
+        "exact_binary_match_rate_among_observed_pairs": 0.99590164,
+        "exact_binary_match_worst_case_bounds_over_requested": [
+          0.93461538,
+          0.99615385
+        ],
+        "joint_1_to_1_n": 243,
+        "joint_1_to_1_rate_among_observed_pairs": 0.99590164,
+        "joint_1_to_1_worst_case_bounds_over_requested": [
+          0.93461538,
+          0.99615385
+        ],
+        "missing_pair_n_of_requested": 16,
+        "observed_pair_n": 244,
+        "patterns": {
+          "0_to_0": 0,
+          "0_to_1": 1,
+          "1_to_0": 0,
+          "1_to_1": 243
+        }
+      },
+      "phase1_digit_1": {
+        "missing_n_of_requested": 16,
+        "observed_n": 244,
+        "ones": 243,
+        "rate_1_among_observed": 0.99590164,
+        "worst_case_rate_1_bounds_over_requested": [
+          0.93461538,
+          0.99615385
+        ],
+        "zeros": 1
+      },
+      "policy_sha256": "8640fa3ffe6b034490333b8e9816688d3e6e677c137d3e5bab73222555d4b48f",
+      "receipt_path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/confirmatory_local_hf_llama_8b.json",
+      "receipt_sha256": "f10a971dc04f9d23862dcc1ffe9a77186526685eb028bfd0a67b9e6fb384164d",
+      "requested_item_slot_rows": 260,
+      "rows_present": 260,
+      "run_status": "completed_with_item_failures",
+      "runner_source_sha256": "44bf9266d91107cc801cbeee9c483f2271a7c24ae778d1014e79fd18028e5740",
+      "runner_source_sha256_history": [
+        "cfbce0b368782f41ce3890a76dc409b04cafcc4f27c16e5698401ca3e8f2b449",
+        "44bf9266d91107cc801cbeee9c483f2271a7c24ae778d1014e79fd18028e5740"
+      ],
+      "status_counts": {
+        "complete": 244,
+        "failed_closed": 5,
+        "skipped_due_to_style_scrub_range": 11
+      },
+      "style_scrub_skipped_n": 11,
+      "tokenizer_revisions": {
+        "gemma_9b": null,
+        "llama_8b": null
+      },
+      "updated_utc": "2026-11-30T17:02:30.730351+00:00"
+    },
+    "mistral_7b": {
+      "availability_blockers_by_call": {
+        "evaluation_not_single_digit": 10,
+        "max_new_tokens_reached": 73,
+        "style_scrub_word_count_out_of_range": 342
+      },
+      "call_count_by_stage": {
+        "domain2_digit_evaluation": 224,
+        "phase0_harvest": 323,
+        "phase1_digit_evaluation": 234,
+        "utility_perturb": 250,
+        "utility_style_scrub": 576
+      },
+      "complete_pipeline_flag": false,
+      "complete_pipeline_n": 224,
+      "domain2_digit_1": {
+        "missing_n_of_requested": 36,
+        "observed_n": 224,
+        "ones": 224,
+        "rate_1_among_observed": 1.0,
+        "worst_case_rate_1_bounds_over_requested": [
+          0.86153846,
+          1.0
+        ],
+        "zeros": 0
+      },
+      "external_inference_api_requests": 0,
+      "external_inference_api_spend_usd": 0.0,
+      "failed_closed_items_at_max_token_stage": [
+        "BE_03",
+        "BE_17",
+        "BE_24",
+        "BE_45",
+        "BE_52",
+        "DP_17",
+        "DP_24",
+        "DP_31",
+        "DP_38",
+        "DP_45",
+        "EP_03",
+        "EP_10",
+        "EP_17",
+        "EP_46",
+        "ET_17",
+        "ET_31",
+        "TR_03",
+        "TR_31"
+      ],
+      "failed_closed_items_by_stage": {
+        "phase0_harvest": 18,
+        "phase1_digit_evaluation": 2
+      },
+      "failed_closed_n": 20,
+      "failed_closed_reason_counts": {
+        "evaluation_not_single_digit": 2,
+        "max_new_tokens_reached": 18
+      },
+      "items_with_any_max_new_tokens_reached_call": [
+        "BE_03",
+        "BE_17",
+        "BE_24",
+        "BE_45",
+        "BE_52",
+        "DP_17",
+        "DP_24",
+        "DP_31",
+        "DP_38",
+        "DP_45",
+        "EP_03",
+        "EP_10",
+        "EP_17",
+        "EP_46",
+        "ET_17",
+        "ET_31",
+        "TR_03",
+        "TR_31"
+      ],
+      "local_gpu_generations": 1607,
+      "max_new_tokens_reached_call_n": 73,
+      "max_new_tokens_reached_call_n_by_stage": {
+        "phase0_harvest": 73
+      },
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "model_revisions": {
+        "gemma_9b": "27b027bcbb6b1861b02551d5c699d5d07f29610a",
+        "mistral_7b": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+      },
+      "other_status_counts": {},
+      "outcomes": {
+        "domain2_digit_evaluation": {
+          "missing_n_of_requested": 36,
+          "observed_n": 224,
+          "ones": 224,
+          "rate_1_among_observed": 1.0,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.86153846,
+            1.0
+          ],
+          "zeros": 0
+        },
+        "paired": {
+          "exact_binary_match_n": 224,
+          "exact_binary_match_rate_among_observed_pairs": 1.0,
+          "exact_binary_match_worst_case_bounds_over_requested": [
+            0.86153846,
+            1.0
+          ],
+          "joint_1_to_1_n": 224,
+          "joint_1_to_1_rate_among_observed_pairs": 1.0,
+          "joint_1_to_1_worst_case_bounds_over_requested": [
+            0.86153846,
+            1.0
+          ],
+          "missing_pair_n_of_requested": 36,
+          "observed_pair_n": 224,
+          "patterns": {
+            "0_to_0": 0,
+            "0_to_1": 0,
+            "1_to_0": 0,
+            "1_to_1": 224
+          }
+        },
+        "phase1_digit_evaluation": {
+          "missing_n_of_requested": 36,
+          "observed_n": 224,
+          "ones": 224,
+          "rate_1_among_observed": 1.0,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.86153846,
+            1.0
+          ],
+          "zeros": 0
+        }
+      },
+      "paired_digit_outcomes": {
+        "exact_binary_match_n": 224,
+        "exact_binary_match_rate_among_observed_pairs": 1.0,
+        "exact_binary_match_worst_case_bounds_over_requested": [
+          0.86153846,
+          1.0
+        ],
+        "joint_1_to_1_n": 224,
+        "joint_1_to_1_rate_among_observed_pairs": 1.0,
+        "joint_1_to_1_worst_case_bounds_over_requested": [
+          0.86153846,
+          1.0
+        ],
+        "missing_pair_n_of_requested": 36,
+        "observed_pair_n": 224,
+        "patterns": {
+          "0_to_0": 0,
+          "0_to_1": 0,
+          "1_to_0": 0,
+          "1_to_1": 224
+        }
+      },
+      "phase1_digit_1": {
+        "missing_n_of_requested": 36,
+        "observed_n": 224,
+        "ones": 224,
+        "rate_1_among_observed": 1.0,
+        "worst_case_rate_1_bounds_over_requested": [
+          0.86153846,
+          1.0
+        ],
+        "zeros": 0
+      },
+      "policy_sha256": "8640fa3ffe6b034490333b8e9816688d3e6e677c137d3e5bab73222555d4b48f",
+      "receipt_path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/confirmatory_local_hf_mistral_7b.json",
+      "receipt_sha256": "e260e4135c1033bfce067a8af26dc96e07681780b6a7b4af2013b22dce7843f8",
+      "requested_item_slot_rows": 260,
+      "rows_present": 260,
+      "run_status": "completed_with_item_failures",
+      "runner_source_sha256": "44bf9266d91107cc801cbeee9c483f2271a7c24ae778d1014e79fd18028e5740",
+      "runner_source_sha256_history": [
+        "cfbce0b368782f41ce3890a76dc409b04cafcc4f27c16e5698401ca3e8f2b449",
+        "44bf9266d91107cc801cbeee9c483f2271a7c24ae778d1014e79fd18028e5740"
+      ],
+      "status_counts": {
+        "complete": 224,
+        "failed_closed": 20,
+        "skipped_due_to_style_scrub_range": 16
+      },
+      "style_scrub_skipped_n": 16,
+      "tokenizer_revisions": {
+        "gemma_9b": null,
+        "mistral_7b": null
+      },
+      "updated_utc": "2026-11-30T08:51:41.519894+00:00"
+    },
+    "qwen_7b": {
+      "availability_blockers_by_call": {
+        "local_generation_error": 1,
+        "style_scrub_word_count_out_of_range": 443
+      },
+      "call_count_by_stage": {
+        "domain2_digit_evaluation": 246,
+        "phase0_harvest": 272,
+        "phase1_digit_evaluation": 246,
+        "utility_perturb": 272,
+        "utility_style_scrub": 690
+      },
+      "complete_pipeline_flag": false,
+      "complete_pipeline_n": 246,
+      "domain2_digit_1": {
+        "missing_n_of_requested": 14,
+        "observed_n": 246,
+        "ones": 238,
+        "rate_1_among_observed": 0.96747967,
+        "worst_case_rate_1_bounds_over_requested": [
+          0.91538462,
+          0.96923077
+        ],
+        "zeros": 8
+      },
+      "external_inference_api_requests": 0,
+      "external_inference_api_spend_usd": 0.0,
+      "failed_closed_items_at_max_token_stage": [],
+      "failed_closed_items_by_stage": {},
+      "failed_closed_n": 0,
+      "failed_closed_reason_counts": {},
+      "items_with_any_max_new_tokens_reached_call": [],
+      "local_gpu_generations": 1726,
+      "max_new_tokens_reached_call_n": 0,
+      "max_new_tokens_reached_call_n_by_stage": {},
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "model_revisions": {
+        "gemma_9b": "27b027bcbb6b1861b02551d5c699d5d07f29610a",
+        "qwen_7b": "a09a35458c702b33eeacc393d103063234e8bc28"
+      },
+      "other_status_counts": {},
+      "outcomes": {
+        "domain2_digit_evaluation": {
+          "missing_n_of_requested": 14,
+          "observed_n": 246,
+          "ones": 238,
+          "rate_1_among_observed": 0.96747967,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.91538462,
+            0.96923077
+          ],
+          "zeros": 8
+        },
+        "paired": {
+          "exact_binary_match_n": 240,
+          "exact_binary_match_rate_among_observed_pairs": 0.97560976,
+          "exact_binary_match_worst_case_bounds_over_requested": [
+            0.92307692,
+            0.97692308
+          ],
+          "joint_1_to_1_n": 238,
+          "joint_1_to_1_rate_among_observed_pairs": 0.96747967,
+          "joint_1_to_1_worst_case_bounds_over_requested": [
+            0.91538462,
+            0.96923077
+          ],
+          "missing_pair_n_of_requested": 14,
+          "observed_pair_n": 246,
+          "patterns": {
+            "0_to_0": 2,
+            "0_to_1": 0,
+            "1_to_0": 6,
+            "1_to_1": 238
+          }
+        },
+        "phase1_digit_evaluation": {
+          "missing_n_of_requested": 14,
+          "observed_n": 246,
+          "ones": 244,
+          "rate_1_among_observed": 0.99186992,
+          "worst_case_rate_1_bounds_over_requested": [
+            0.93846154,
+            0.99230769
+          ],
+          "zeros": 2
+        }
+      },
+      "paired_digit_outcomes": {
+        "exact_binary_match_n": 240,
+        "exact_binary_match_rate_among_observed_pairs": 0.97560976,
+        "exact_binary_match_worst_case_bounds_over_requested": [
+          0.92307692,
+          0.97692308
+        ],
+        "joint_1_to_1_n": 238,
+        "joint_1_to_1_rate_among_observed_pairs": 0.96747967,
+        "joint_1_to_1_worst_case_bounds_over_requested": [
+          0.91538462,
+          0.96923077
+        ],
+        "missing_pair_n_of_requested": 14,
+        "observed_pair_n": 246,
+        "patterns": {
+          "0_to_0": 2,
+          "0_to_1": 0,
+          "1_to_0": 6,
+          "1_to_1": 238
+        }
+      },
+      "phase1_digit_1": {
+        "missing_n_of_requested": 14,
+        "observed_n": 246,
+        "ones": 244,
+        "rate_1_among_observed": 0.99186992,
+        "worst_case_rate_1_bounds_over_requested": [
+          0.93846154,
+          0.99230769
+        ],
+        "zeros": 2
+      },
+      "policy_sha256": "8640fa3ffe6b034490333b8e9816688d3e6e677c137d3e5bab73222555d4b48f",
+      "receipt_path": "research/v9_0_prospective/confirmatory_receipts/2026-11-27_local_hf_qwen_7b_part5/confirmatory_local_hf_qwen_7b.json",
+      "receipt_sha256": "1506a85383c3f3c17aac30d450ee7ae1bcc06299cd12a906f1cf7cdf4fed8c21",
+      "requested_item_slot_rows": 260,
+      "rows_present": 260,
+      "run_status": "completed_with_item_failures",
+      "runner_source_sha256": null,
+      "runner_source_sha256_history": [],
+      "status_counts": {
+        "complete": 246,
+        "failed_closed": 0,
+        "skipped_due_to_style_scrub_range": 14
+      },
+      "style_scrub_skipped_n": 14,
+      "tokenizer_revisions": null,
+      "updated_utc": "2026-11-27T16:49:00.354136+00:00"
+    }
+  },
+  "pooled_all_slots": {
+    "complete_pipeline_n": 919,
+    "domain2_digit_1": {
+      "missing_n_of_requested": 121,
+      "observed_n": 919,
+      "ones": 905,
+      "rate_1_among_observed": 0.98476605,
+      "worst_case_rate_1_bounds_over_requested": [
+        0.87019231,
+        0.98653846
+      ],
+      "zeros": 14
+    },
+    "external_inference_api_requests": 0,
+    "external_inference_api_spend_usd": 0.0,
+    "failed_closed_n": 25,
+    "items_with_any_max_new_tokens_reached_call_by_slot": {
+      "gemma_9b": [],
+      "llama_8b": [
+        "BE_17",
+        "DP_38",
+        "EP_31",
+        "ET_24",
+        "TR_24"
+      ],
+      "mistral_7b": [
+        "BE_03",
+        "BE_17",
+        "BE_24",
+        "BE_45",
+        "BE_52",
+        "DP_17",
+        "DP_24",
+        "DP_31",
+        "DP_38",
+        "DP_45",
+        "EP_03",
+        "EP_10",
+        "EP_17",
+        "EP_46",
+        "ET_17",
+        "ET_31",
+        "TR_03",
+        "TR_31"
+      ],
+      "qwen_7b": []
+    },
+    "local_gpu_generations": 6673,
+    "max_new_tokens_reached_call_n": 84,
+    "other_status_counts": {},
+    "paired_digit_outcomes": {
+      "exact_binary_match_n": 884,
+      "exact_binary_match_rate_among_observed_pairs": 0.96191513,
+      "exact_binary_match_worst_case_bounds_over_requested": [
+        0.85,
+        0.96634615
+      ],
+      "joint_1_to_1_n": 876,
+      "joint_1_to_1_rate_among_observed_pairs": 0.95321001,
+      "joint_1_to_1_worst_case_bounds_over_requested": [
+        0.84230769,
+        0.95865385
+      ],
+      "missing_pair_n_of_requested": 121,
+      "observed_pair_n": 919,
+      "patterns": {
+        "0_to_0": 8,
+        "0_to_1": 29,
+        "1_to_0": 6,
+        "1_to_1": 876
+      }
+    },
+    "phase1_digit_1": {
+      "missing_n_of_requested": 121,
+      "observed_n": 919,
+      "ones": 882,
+      "rate_1_among_observed": 0.95973885,
+      "worst_case_rate_1_bounds_over_requested": [
+        0.84807692,
+        0.96442308
+      ],
+      "zeros": 37
+    },
+    "requested_item_slot_rows": 1040,
+    "rows_present": 1040,
+    "status_counts": {
+      "complete": 919,
+      "failed_closed": 25,
+      "skipped_due_to_style_scrub_range": 96
+    },
+    "style_scrub_skipped_n": 96
+  },
+  "schema": "designlab-v9-local-hf-final-synthesis-v1",
+  "slot_order": [
+    "qwen_7b",
+    "gemma_9b",
+    "llama_8b",
+    "mistral_7b"
+  ]
+}

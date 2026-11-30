@@ -20,22 +20,25 @@ Collection under v8.6.3 is paused. I pinned all 12 open-weight model sources, bu
 
 I recorded five Pilot B runs, one 50-item Pilot A run, and one partial OpenRouter confirmatory run. Pilot B passed all four model slots on its five-item slice. The OpenRouter run stopped making successful requests after a credit error. I keep the per-run counts, costs, and receipts in the [accountability ledger](research/v9_0_prospective/provenance_2026_11_26/run_count_summary.json).
 
-### Local GPU checkpoints · 30 November 2026
+### Local-HF synthesis · receipts through 30 November 2026
 
-I am processing the same 260 items with each of four model families. Across my current checkpoints, I have processed **1,040 of 1,040 model/item pairs**. The archived item rows record 919 complete pipelines, 25 failed-closed items, and 96 style-scrub skips. I recorded 6,673 local T4 generations and USD 0.00 in external inference API spend.
+I processed all 260 pool items in each of four local-HF model slots. That gives 1,040/1,040 item-slot rows with terminal outcomes. A terminal row is not always a completed five-stage pipeline: 919 pipelines completed, 96 ended in a style-scrub skip, and 25 failed closed. I recorded 6,673 local T4 generations, zero external inference requests, and USD 0.00 external inference API spend.
 
-| Tested family | Processed | Complete | Skipped | Remaining | Generations |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Qwen 7B | 260 | 246 | 14 | 0 | 1,726 |
-| Gemma 9B | 260 | 205 | 55 | 0 | 1,750 |
-| Llama 8B | 260 | 244 | 11 | 0 | 1,590 |
-| Mistral 7B | 260 | 224 | 16 | 0 | 1,607 |
+| Model slot | Terminal / requested | Full pipelines | Style skips | Failed closed | T4 generations | Phase 1 digit 1 | Domain 2 digit 1 | Joint 1→1 | Exact match |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen 7B | 260 / 260 | 246 | 14 | 0 | 1,726 | 244 / 246 | 238 / 246 | 238 / 246 | 240 / 246 |
+| Gemma 9B | 260 / 260 | 205 | 55 | 0 | 1,750 | 171 / 205 | 199 / 205 | 171 / 205 | 177 / 205 |
+| Llama 8B | 260 / 260 | 244 | 11 | 5 | 1,590 | 243 / 244 | 244 / 244 | 243 / 244 | 243 / 244 |
+| Mistral 7B | 260 / 260 | 224 | 16 | 20 | 1,607 | 224 / 224 | 224 / 224 | 224 / 224 | 224 / 224 |
+| **Pooled** | **1,040 / 1,040** | **919** | **96** | **25** | **6,673** | **882 / 919** | **905 / 919** | **876 / 919** | **884 / 919** |
 
-I processed all 260 Mistral items through ET_52. The final checkpoint records 224 complete pipelines, 16 terminal style-scrub skips, and 20 failed-closed items. Its `run_status` is `completed_with_item_failures` and `complete_pipeline` is false. The receipt reports a resume source hash different from my previously archived latest Mistral checkpoint. I documented the source hash and record differences in [my checkpoint notes](research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/CHECKPOINT_NOTES.md). The run used 1,607 local T4 generations, with USD 0.00 external inference spend and no external HTTP requests. [Mistral final result, checkpoint, and SHA-256 manifest](research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/)
+Rates use observed binary digits; denominators vary because skipped and failed-closed rows have missing outcomes. The full report includes percentages, all four outcome patterns, domain-by-domain results, and worst-case bounds over the full requested pool.
 
-I processed all 260 items in the Gemma slot through EP_52. The checkpoint records 205 complete pipelines, 55 terminal style-scrub skips, and 0 failed-closed items. All items reached a terminal status, though 55 skipped items mean the slot does not have 260 complete pipelines. The run used 1,750 local T4 generations, with USD 0.00 external inference spend and no external HTTP requests. [Gemma final checkpoint and SHA-256 manifest](research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/); [checkpoint notes](research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/CHECKPOINT_NOTES.md)
+I do not describe this as a registered confirmatory hypothesis result. My local v9 methods record says an OSF amendment is needed before confirmatory comparisons, and these archived materials contain no registered SESOI, TOST margin, prompt-template cluster IDs, or gate thresholds. The report explains why those inferential gates are not evaluable. Tokenizer revision IDs are also absent or null in the receipts.
 
-I processed all 260 Llama items through ET_52. The final checkpoint records 244 complete pipelines, 11 terminal style-scrub skips, and 5 failed-closed items. Its `run_status` is `completed_with_item_failures` and `complete_pipeline` is false. The JSON rows and calls match the prior Llama checkpoint as a prefix. Its resume-source hash differs from the prior checkpoint hash, as documented in [my checkpoint notes](research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/CHECKPOINT_NOTES.md). The run used 1,590 local T4 generations, with USD 0.00 external inference spend and no external HTTP requests. [Llama final result, checkpoint, and SHA-256 manifest](research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/)
+[Read my complete v9 results report](research/v9_0_prospective/CONFIRMATORY_RESULTS_v9.md) · [Machine-readable synthesis](research/v9_0_prospective/confirmatory_receipts/CONFIRMATORY_SYNTHESIS_v9.json) · [Final SHA-256 list](research/v9_0_prospective/SHA256SUMS_v9_FINAL.txt)
+
+This local-HF work is a separate v9 protocol variant and leaves my frozen v8.6.3 files and item pool unchanged.
 
 I archive successive checkpoints so readers can trace each run as it progresses. [Checkpoint archive](research/v9_0_prospective/confirmatory_receipts/)
 

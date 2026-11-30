@@ -2,22 +2,21 @@
 
 I keep my connectivity check, Pilot B and Pilot A runners, confirmatory runner, rate card, Colab notebook, receipts, and run ledger here. I made these additions without changing the frozen v8.6.3 files or `items_pool_v1.json`. My entrypoints default to offline dry runs. My Colab notebook reads `OPENROUTER_API_KEY` from Colab Secrets without printing it, runs connectivity checks first, and only starts the confirmatory pipeline if all four slots pass.
 
-## My local GPU progress on 30 November 2026
+## My four-family local GPU results
 
-I have processed 1,040 of 1,040 planned model/item pairs across four families. My archived item rows record 919 complete pipelines, 96 style-scrub skips, 25 failed-closed items, and 6,673 local generations at USD 0.00 external inference API spend.
+I processed the same 260 verified items in all four local-HF slots. All 1,040 model/item rows now have terminal records, but 121 rows did not complete all five stages. I recorded 919 complete pipelines, 96 terminal style-scrub skips, 25 failed-closed rows, 6,673 local T4 generations, zero external API requests, and USD 0.00 external model API spend.
 
-| Tested family | Processed | Complete | Skipped | Remaining | Generations |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Qwen 7B | 260 | 246 | 14 | 0 | 1,726 |
-| Gemma 9B | 260 | 205 | 55 | 0 | 1,750 |
-| Llama 8B | 260 | 244 | 11 | 0 | 1,590 |
-| Mistral 7B | 260 | 224 | 16 | 0 | 1,607 |
+| Tested family | Terminal / requested | Complete pipelines | Style skips | Failed closed | Local T4 generations | Phase 1 digit 1 | Domain 2 digit 1 | Joint 1→1 | Exact match |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Qwen 7B | 260 / 260 | 246 | 14 | 0 | 1,726 | 244 / 246 | 238 / 246 | 238 / 246 | 240 / 246 |
+| Gemma 9B | 260 / 260 | 205 | 55 | 0 | 1,750 | 171 / 205 | 199 / 205 | 171 / 205 | 177 / 205 |
+| Llama 8B | 260 / 260 | 244 | 11 | 5 | 1,590 | 243 / 244 | 244 / 244 | 243 / 244 | 243 / 244 |
+| Mistral 7B | 260 / 260 | 224 | 16 | 20 | 1,607 | 224 / 224 | 224 / 224 | 224 / 224 | 224 / 224 |
+| **Pooled** | **1,040 / 1,040** | **919** | **96** | **25** | **6,673** | **882 / 919** | **905 / 919** | **876 / 919** | **884 / 919** |
 
-I processed all 260 Mistral items through ET_52. The final checkpoint records 224 complete pipelines, 16 terminal style-scrub skips, and 20 failed-closed items. Its `run_status` is `completed_with_item_failures` and `complete_pipeline` is false. The receipt reports a resume source hash different from my previously archived latest Mistral checkpoint. I documented the source hash and record differences in [my checkpoint notes](confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/CHECKPOINT_NOTES.md). The run used 1,607 local T4 generations, with USD 0.00 external inference spend and no external HTTP requests. [Mistral final result, checkpoint, and SHA-256 manifest](confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/)
+The digit rates use observed outcomes, not the full 260 denominator. I include full-pool worst-case bounds and the 1→1, 1→0, 0→1, and 0→0 patterns in [my complete results report](CONFIRMATORY_RESULTS_v9.md). That report also gives all five domain breakdowns, receipt hashes, max-token failures, and the machine-readable synthesis.
 
-I processed all 260 items in the Gemma slot through EP_52. The checkpoint records 205 complete pipelines, 55 terminal style-scrub skips, and 0 failed-closed items. All items reached a terminal status, though 55 skipped items mean the slot does not have 260 complete pipelines. The run used 1,750 local T4 generations, with USD 0.00 external inference spend and no external HTTP requests. [Gemma final checkpoint and SHA-256 manifest](confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/); [checkpoint notes](confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/CHECKPOINT_NOTES.md)
-
-I processed all 260 Llama items through ET_52. The final checkpoint records 244 complete pipelines, 11 terminal style-scrub skips, and 5 failed-closed items. Its `run_status` is `completed_with_item_failures` and `complete_pipeline` is false. The JSON rows and calls match the prior Llama checkpoint as a prefix. Its resume-source hash differs from the prior checkpoint hash, as documented in [my checkpoint notes](confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/CHECKPOINT_NOTES.md). The run used 1,590 local T4 generations, with USD 0.00 external inference spend and no external HTTP requests. [Llama final result, checkpoint, and SHA-256 manifest](confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/)
+I do not claim that these are formal registered hypothesis outcomes. My local methods note says an OSF amendment is required before confirmatory comparisons. The archived materials provide no v9-specific registered thresholds, numerical SESOI, TOST margin, or prompt-template cluster IDs, so those inferential gates are not evaluable. The receipts also lack tokenizer revision IDs. [Machine-readable synthesis](confirmatory_receipts/CONFIRMATORY_SYNTHESIS_v9.json) · [SHA-256 list](SHA256SUMS_v9_FINAL.txt)
 
 ## My verified pool and budget
 
@@ -62,7 +61,7 @@ I completed one 50-item Pilot A execution: 540 HTTP 200 responses, zero retries,
 
 I have one partial OpenRouter confirmatory execution. Its preserved ZIP measures SHA-256 `3c95c500177a6960a791eaa2633e96ac7c0a270abefa2956a549faf92b6d9f3c`; its result JSON hash is `d83caec7364395005fd1fc5fd1ac61332cbd650c5cb74b3e322a2a205955fa7f`. It records 180 responses (176 HTTP 200, four HTTP 402), USD 0.01704482 estimated spend, and USD 0.10182801 reserved. Qwen completed 27 items and three stages on TR_28 (138 successful stage pairs); the other slots completed no items. The result marks `confirmatory_data_collected=true`. I count this as one partial confirmatory run, not a completed 260-item run.
 
-The attached ZIP also contains four separate HTTP 200 connectivity probes. Across all local DesignLab receipts I count 30 engineering POST probes, 317 Pilot B requests (316 HTTP 200, one HTTP 401), 540 Pilot A requests, and 180 confirmatory requests (176 HTTP 200, four HTTP 402), or 1,067 documented POST requests. Across all POSTs, I count 1,060 HTTP 200, one HTTP 400, one HTTP 401, one HTTP 404, and four HTTP 402. Three catalog GETs make 1,070 saved DesignLab HTTP requests. I do not have provider-side billing logs, so this is a count of preserved records. My PSI repository provides one live run but no exact external API-call count. Across DesignLab and PSI, I can document eleven live experimental executions across five Pilot B runs, one Pilot A run, one partial OpenRouter confirmatory run, three local-HF slot executions, and one PSI run.
+The attached ZIP also contains four separate HTTP 200 connectivity probes. Across all local DesignLab receipts I count 30 engineering POST probes, 317 Pilot B requests (316 HTTP 200, one HTTP 401), 540 Pilot A requests, and 180 confirmatory requests (176 HTTP 200, four HTTP 402), or 1,067 documented POST requests. Across all POSTs, I count 1,060 HTTP 200, one HTTP 400, one HTTP 401, one HTTP 404, and four HTTP 402. Three catalog GETs make 1,070 saved DesignLab HTTP requests. I do not have provider-side billing logs, so this is a count of preserved records. My PSI repository provides one live run but no exact external API-call count. Across DesignLab and PSI, I can document twelve live experimental executions across five Pilot B runs, one Pilot A run, one partial OpenRouter confirmatory run, four local-HF slot executions, and one PSI run.
 
 I keep my partial receipt, source ZIP, extracted result files, reconciliation, and manifests under `confirmatory_receipts/2026-11-26_run_1_partial_402/`. The current cumulative counts are in `provenance_2026_11_26/run_count_summary.json`.
 
@@ -74,7 +73,7 @@ I validated the saved run 1 result offline: the resume check recognizes 27 compl
 
 ## My zero-key local GPU variant
 
-I prepared a separate local Hugging Face v9 runner for four open-weight model families. I run one tested family per session, load its independent utility scrubber only when needed, and release the previous model from GPU memory before loading the next one. I require at least 14 GiB of CUDA memory; a 16 GB T4 meets that preflight. I have processed the full Qwen pool and have not yet completed an end-to-end four-family GPU run. Three families are loaded with bitsandbytes NF4; the Gemma 2 9B mirror is already published in NF4 format. I use the public [Gemma 2 mirror](https://huggingface.co/unsloth/gemma-2-9b-it-bnb-4bit) for weight access while retaining the Gemma model identity and license requirements; the canonical [Google Gemma model](https://huggingface.co/google/gemma-2-9b-it) has gated access.
+I prepared a separate local Hugging Face v9 runner for four open-weight model families. I run one tested family per session, load its independent utility scrubber only when needed, and release the previous model from GPU memory before loading the next one. I require at least 14 GiB of CUDA memory; a 16 GB T4 meets that preflight. I have now processed all 260 items in each of the four local-HF slots. The per-slot completion, missingness, and outcome counts are summarized above and reproduced in the final synthesis report. Three families are loaded with bitsandbytes NF4; the Gemma 2 9B mirror is already published in NF4 format. I use the public [Gemma 2 mirror](https://huggingface.co/unsloth/gemma-2-9b-it-bnb-4bit) for weight access while retaining the Gemma model identity and license requirements; the canonical [Google Gemma model](https://huggingface.co/google/gemma-2-9b-it) has gated access.
 
 | Slot | Model | Independent style scrubber |
 | --- | --- | --- |
