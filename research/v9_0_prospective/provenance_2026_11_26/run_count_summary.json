@@ -1,7 +1,7 @@
 {
   "schema": "designlab-live-run-accountability-v7",
-  "as_of_date": "2026-11-29",
-  "source_basis": "local receipts including five Pilot B archives, one Pilot A archive, partial confirmatory run 1 and its four separate engineering probes, September and November engineering records, and published PSI result files; not provider billing logs; my 26 November Qwen local-HF checkpoint; my 27 November Qwen local-HF checkpoint update (continuation of the 26 November live run); my 27 November Qwen local-HF checkpoint continuation; my 27 November Qwen local-HF checkpoint continuation The ; 2026-11-29 Mistral part 3 checkpoint is an item-level prefix continuation of part 2; its attached row statuses are used as authoritative counts, with the request-vs-receipt mismatch documented in the archive.; 2026-11-29 Mistral local-HF checkpoint continuation through EP_51, prefix-verified against part 3; 2026-11-29 Gemma and Mistral local-HF checkpoint continuations, item/call-prefix verified against their prior slot receipts; 2026-11-29 Gemma final local-HF checkpoint through all 260 items, prefix-verified against part 3; 2026-11-29 first recorded Llama 8B local-HF T4 checkpoint through BE_20",
+  "as_of_date": "2026-11-30",
+  "source_basis": "local receipts including five Pilot B archives, one Pilot A archive, partial confirmatory run 1 and its four separate engineering probes, September and November engineering records, and published PSI result files; not provider billing logs; my 26 November Qwen local-HF checkpoint; my 27 November Qwen local-HF checkpoint update (continuation of the 26 November live run); my 27 November Qwen local-HF checkpoint continuation; my 27 November Qwen local-HF checkpoint continuation The ; 2026-11-29 Mistral part 3 checkpoint is an item-level prefix continuation of part 2; its attached row statuses are used as authoritative counts, with the request-vs-receipt mismatch documented in the archive.; 2026-11-29 Mistral local-HF checkpoint continuation through EP_51, prefix-verified against part 3; 2026-11-29 Gemma and Mistral local-HF checkpoint continuations, item/call-prefix verified against their prior slot receipts; 2026-11-29 Gemma final local-HF checkpoint through all 260 items, prefix-verified against part 3; 2026-11-29 first recorded Llama 8B local-HF T4 checkpoint through BE_20; 2026-11-30 archived Llama 8B T4 checkpoint through DP_29, prefix-verified against part 1",
   "engineering_connectivity_post_requests": {
     "2026-09-27": {
       "count": 6,
@@ -689,7 +689,7 @@
     "status": "in_progress",
     "live_runs_evidenced": 4,
     "gpu_execution_attempts": 4,
-    "completed_items": 719,
+    "completed_items": 777,
     "external_inference_api_requests": 0,
     "model_inference_api_spend_usd": 0.0,
     "offline_validation": "24 repository tests passed; verified-pool local-hf dry run; one-cell notebook syntax checked; GCE VM bundle prepared but not executed",
@@ -697,13 +697,13 @@
     "protocol_variant": "v9-local-hf-4bit-four-family",
     "scope_note": "Distinct prospective model/backend variant; not an execution of frozen v8.6.3 and not evidence that the 260-item run is complete.",
     "gce_vm_target": "existing Debian x86_64 VM; GPU presence not established by supplied terminal screenshot",
-    "processed_items": 828,
-    "skipped_items": 88,
+    "processed_items": 889,
+    "skipped_items": 91,
     "failed_items": 21,
-    "remaining_unprocessed_items": 212,
-    "local_generation_calls": 5359,
+    "remaining_unprocessed_items": 151,
+    "local_generation_calls": 5733,
     "gpu": "Tesla T4",
-    "updated_utc": "2026-11-29T11:53:47.772508+00:00",
+    "updated_utc": "2026-11-29T14:03:42.122369+00:00",
     "checkpoint_history": [
       {
         "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-26_local_hf_qwen_7b_part1/confirmatory_local_hf_qwen_7b.json",
@@ -1164,6 +1164,30 @@
         ],
         "run_status": "in_progress",
         "complete_pipeline": false
+      },
+      {
+        "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_part2/confirmatory_local_hf_llama_8b.json",
+        "updated_utc": "2026-11-29T14:03:42.122369+00:00",
+        "sha256": "2aa9bd7786dff55264eac534d3fcba5b49828c9a2ae8e32adfed9f446f2347a1",
+        "processed_items": 133,
+        "completed_items": 125,
+        "skipped_items": 6,
+        "failed_items": 2,
+        "local_generation_calls": 817,
+        "skipped_item_ids": [
+          "TR_04",
+          "TR_30",
+          "BE_15",
+          "BE_49",
+          "DP_01",
+          "DP_05"
+        ],
+        "failed_item_ids": [
+          "TR_24",
+          "BE_17"
+        ],
+        "run_status": "in_progress",
+        "complete_pipeline": false
       }
     ],
     "slots": {
@@ -1315,18 +1339,21 @@
         ]
       },
       "llama_8b": {
-        "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_llama_8b_part1/confirmatory_local_hf_llama_8b.json",
-        "updated_utc": "2026-11-29T11:53:47.772508+00:00",
-        "sha256": "420b404efc048f17b1e3dbbe71ce72ba8324a723b572e60e35ba986e40303693",
-        "processed_items": 72,
-        "completed_items": 67,
-        "skipped_items": 3,
+        "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_part2/confirmatory_local_hf_llama_8b.json",
+        "updated_utc": "2026-11-29T14:03:42.122369+00:00",
+        "sha256": "2aa9bd7786dff55264eac534d3fcba5b49828c9a2ae8e32adfed9f446f2347a1",
+        "processed_items": 133,
+        "completed_items": 125,
+        "skipped_items": 6,
         "failed_items": 2,
-        "local_generation_calls": 443,
+        "local_generation_calls": 817,
         "skipped_item_ids": [
           "TR_04",
           "TR_30",
-          "BE_15"
+          "BE_15",
+          "BE_49",
+          "DP_01",
+          "DP_05"
         ],
         "failed_item_ids": [
           "TR_24",
