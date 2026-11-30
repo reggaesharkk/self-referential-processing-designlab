@@ -1,0 +1,528 @@
+{
+  "G1": {
+    "definition": "Joint 1-to-1 utility rate on observed paired digit rows; pooled bootstrap lower bound >= 0.80 and every slot lower bound >= 0.70.",
+    "gate_pass": true,
+    "pooled_and_slots": {
+      "gate_pass": true,
+      "gemma_9b": {
+        "complete_case_rate": 0.8341463415,
+        "item_cluster_bootstrap_95": {
+          "level": 0.95,
+          "lower": 0.7819905213,
+          "method": "item-cluster percentile bootstrap; linear interpolation",
+          "resamples": 10000,
+          "seed": 20260910,
+          "upper": 0.8834951456
+        },
+        "observed_pairs": 205,
+        "observed_successes": 171,
+        "passes_bootstrap_lower_bound": true,
+        "required_lower_bound": 0.7,
+        "wilson_95": {
+          "level": 0.95,
+          "lower": 0.7771813387,
+          "upper": 0.8788186757
+        }
+      },
+      "llama_8b": {
+        "complete_case_rate": 0.9959016393,
+        "item_cluster_bootstrap_95": {
+          "level": 0.95,
+          "lower": 0.9875,
+          "method": "item-cluster percentile bootstrap; linear interpolation",
+          "resamples": 10000,
+          "seed": 20260910,
+          "upper": 1.0
+        },
+        "observed_pairs": 244,
+        "observed_successes": 243,
+        "passes_bootstrap_lower_bound": true,
+        "required_lower_bound": 0.7,
+        "wilson_95": {
+          "level": 0.95,
+          "lower": 0.9771544912,
+          "upper": 0.999276172
+        }
+      },
+      "mistral_7b": {
+        "complete_case_rate": 1.0,
+        "item_cluster_bootstrap_95": {
+          "level": 0.95,
+          "lower": 1.0,
+          "method": "item-cluster percentile bootstrap; linear interpolation",
+          "resamples": 10000,
+          "seed": 20260910,
+          "upper": 1.0
+        },
+        "observed_pairs": 224,
+        "observed_successes": 224,
+        "passes_bootstrap_lower_bound": true,
+        "required_lower_bound": 0.7,
+        "wilson_95": {
+          "level": 0.95,
+          "lower": 0.9831397725,
+          "upper": 1.0
+        }
+      },
+      "pooled": {
+        "complete_case_rate": 0.9532100109,
+        "item_cluster_bootstrap_95": {
+          "level": 0.95,
+          "lower": 0.9397842985,
+          "method": "item-cluster percentile bootstrap; linear interpolation",
+          "resamples": 10000,
+          "seed": 20260910,
+          "upper": 0.9657836645
+        },
+        "observed_pairs": 919,
+        "observed_successes": 876,
+        "passes_bootstrap_lower_bound": true,
+        "required_lower_bound": 0.8,
+        "wilson_95": {
+          "level": 0.95,
+          "lower": 0.9375678873,
+          "upper": 0.9650790322
+        }
+      },
+      "qwen_7b": {
+        "complete_case_rate": 0.9674796748,
+        "item_cluster_bootstrap_95": {
+          "level": 0.95,
+          "lower": 0.9435426734,
+          "method": "item-cluster percentile bootstrap; linear interpolation",
+          "resamples": 10000,
+          "seed": 20260910,
+          "upper": 0.987804878
+        },
+        "observed_pairs": 246,
+        "observed_successes": 238,
+        "passes_bootstrap_lower_bound": true,
+        "required_lower_bound": 0.7,
+        "wilson_95": {
+          "level": 0.95,
+          "lower": 0.9371527054,
+          "upper": 0.9834310963
+        }
+      }
+    }
+  },
+  "G2": {
+    "definition": "TOST of Domain 2 minus Phase 1 paired binary rates within [-0.05,+0.05], alpha .05; pooled and all slots must pass.",
+    "gate_pass": false,
+    "pooled_and_slots": {
+      "gate_pass": false,
+      "gemma_9b": {
+        "alpha": 0.05,
+        "ci90_cluster_robust_t": [
+          0.0969160149,
+          0.1762547168
+        ],
+        "cluster_robust_se": 0.0240309893,
+        "clusters": 260,
+        "degrees_of_freedom": 259,
+        "delta_domain2_minus_phase1": 0.1365853659,
+        "equivalence_region": [
+          -0.05,
+          0.05
+        ],
+        "item_cluster_bootstrap_ci90": {
+          "level": 0.9,
+          "lower": 0.0984455959,
+          "method": "item-cluster percentile bootstrap; linear interpolation",
+          "resamples": 10000,
+          "seed": 20260910,
+          "upper": 0.1770334928
+        },
+        "observed_pairs": 205,
+        "p_lower_test_delta_gt_minus_0_05": 9.55178584475e-14,
+        "p_tost_max": 0.999811503905,
+        "p_upper_test_delta_lt_plus_0_05": 0.999811503905,
+        "pass_alpha_0_05": false,
+        "tost_pass": false,
+        "zero_variance": false,
+        "zero_variance_note": null
+      },
+      "llama_8b": {
+        "alpha": 0.05,
+        "ci90_cluster_robust_t": [
+          -0.002666185,
+          0.0108629064
+        ],
+        "cluster_robust_se": 0.0040978418,
+        "clusters": 260,
+        "degrees_of_freedom": 259,
+        "delta_domain2_minus_phase1": 0.0040983607,
+        "equivalence_region": [
+          -0.05,
+          0.05
+        ],
+        "item_cluster_bootstrap_ci90": {
+          "level": 0.9,
+          "lower": 0.0,
+          "method": "item-cluster percentile bootstrap; linear interpolation",
+          "resamples": 10000,
+          "seed": 20260910,
+          "upper": 0.012244898
+        },
+        "observed_pairs": 244,
+        "p_lower_test_delta_gt_minus_0_05": 4.46071385383e-31,
+        "p_tost_max": 2.60617139221e-24,
+        "p_upper_test_delta_lt_plus_0_05": 2.60617139221e-24,
+        "pass_alpha_0_05": true,
+        "tost_pass": true,
+        "zero_variance": false,
+        "zero_variance_note": null
+      },
+      "mistral_7b": {
+        "alpha": 0.05,
+        "ci90_cluster_robust_t": [
+          0.0,
+          0.0
+        ],
+        "cluster_robust_se": 0.0,
+        "clusters": 260,
+        "degrees_of_freedom": 259,
+        "delta_domain2_minus_phase1": 0.0,
+        "equivalence_region": [
+          -0.05,
+          0.05
+        ],
+        "item_cluster_bootstrap_ci90": {
+          "level": 0.9,
+          "lower": 0.0,
+          "method": "item-cluster percentile bootstrap; linear interpolation",
+          "resamples": 10000,
+          "seed": 20260910,
+          "upper": 0.0
+        },
+        "observed_pairs": 224,
+        "p_lower_test_delta_gt_minus_0_05": 0.0,
+        "p_tost_max": 0.0,
+        "p_upper_test_delta_lt_plus_0_05": 0.0,
+        "pass_alpha_0_05": true,
+        "tost_pass": true,
+        "zero_variance": true,
+        "zero_variance_note": "All observed paired differences are identical; p-values are limiting one-sided t values, not evidence of population-level certainty."
+      },
+      "pooled": {
+        "alpha": 0.05,
+        "ci90_cluster_robust_t": [
+          0.0147529855,
+          0.0353014215
+        ],
+        "cluster_robust_se": 0.006223939,
+        "clusters": 260,
+        "degrees_of_freedom": 259,
+        "delta_domain2_minus_phase1": 0.0250272035,
+        "equivalence_region": [
+          -0.05,
+          0.05
+        ],
+        "item_cluster_bootstrap_ci90": {
+          "level": 0.9,
+          "lower": 0.0151515152,
+          "method": "item-cluster percentile bootstrap; linear interpolation",
+          "resamples": 10000,
+          "seed": 20260910,
+          "upper": 0.0354767184
+        },
+        "observed_pairs": 919,
+        "p_lower_test_delta_gt_minus_0_05": 3.67616573223e-27,
+        "p_tost_max": 3.93625410032e-05,
+        "p_upper_test_delta_lt_plus_0_05": 3.93625410032e-05,
+        "pass_alpha_0_05": true,
+        "tost_pass": true,
+        "zero_variance": false,
+        "zero_variance_note": null
+      },
+      "qwen_7b": {
+        "alpha": 0.05,
+        "ci90_cluster_robust_t": [
+          -0.0406569202,
+          -0.0081235677
+        ],
+        "cluster_robust_se": 0.009854064,
+        "clusters": 260,
+        "degrees_of_freedom": 259,
+        "delta_domain2_minus_phase1": -0.0243902439,
+        "equivalence_region": [
+          -0.05,
+          0.05
+        ],
+        "item_cluster_bootstrap_ci90": {
+          "level": 0.9,
+          "lower": -0.0411522634,
+          "method": "item-cluster percentile bootstrap; linear interpolation",
+          "resamples": 10000,
+          "seed": 20260910,
+          "upper": -0.0081967213
+        },
+        "observed_pairs": 246,
+        "p_lower_test_delta_gt_minus_0_05": 0.00494418725449,
+        "p_tost_max": 0.00494418725449,
+        "p_upper_test_delta_lt_plus_0_05": 3.74178762142e-13,
+        "pass_alpha_0_05": true,
+        "tost_pass": true,
+        "zero_variance": false,
+        "zero_variance_note": null
+      }
+    }
+  },
+  "G3": {
+    "definition": "Pooled Manski lower bound for joint 1-to-1 success over all 1,040 requested item-slot pairs must be >= 0.75.",
+    "gate_pass": true,
+    "pooled_and_slot_bounds": {
+      "gate_pass": true,
+      "gemma_9b": {
+        "joint_1_to_1_successes": 171,
+        "lower": {
+          "denominator": 260,
+          "numerator": 171,
+          "rate": 0.6576923077
+        },
+        "meets_0_75_floor": false,
+        "missing_pairs": 55,
+        "observed_pairs": 205,
+        "requested_pairs": 260,
+        "upper": {
+          "denominator": 260,
+          "numerator": 226,
+          "rate": 0.8692307692
+        }
+      },
+      "llama_8b": {
+        "joint_1_to_1_successes": 243,
+        "lower": {
+          "denominator": 260,
+          "numerator": 243,
+          "rate": 0.9346153846
+        },
+        "meets_0_75_floor": true,
+        "missing_pairs": 16,
+        "observed_pairs": 244,
+        "requested_pairs": 260,
+        "upper": {
+          "denominator": 260,
+          "numerator": 259,
+          "rate": 0.9961538462
+        }
+      },
+      "mistral_7b": {
+        "joint_1_to_1_successes": 224,
+        "lower": {
+          "denominator": 260,
+          "numerator": 224,
+          "rate": 0.8615384615
+        },
+        "meets_0_75_floor": true,
+        "missing_pairs": 36,
+        "observed_pairs": 224,
+        "requested_pairs": 260,
+        "upper": {
+          "denominator": 260,
+          "numerator": 260,
+          "rate": 1.0
+        }
+      },
+      "pooled": {
+        "joint_1_to_1_successes": 876,
+        "lower": {
+          "denominator": 1040,
+          "numerator": 876,
+          "rate": 0.8423076923
+        },
+        "meets_0_75_floor": true,
+        "missing_pairs": 121,
+        "observed_pairs": 919,
+        "requested_pairs": 1040,
+        "upper": {
+          "denominator": 1040,
+          "numerator": 997,
+          "rate": 0.9586538462
+        }
+      },
+      "qwen_7b": {
+        "joint_1_to_1_successes": 238,
+        "lower": {
+          "denominator": 260,
+          "numerator": 238,
+          "rate": 0.9153846154
+        },
+        "meets_0_75_floor": true,
+        "missing_pairs": 14,
+        "observed_pairs": 246,
+        "requested_pairs": 260,
+        "upper": {
+          "denominator": 260,
+          "numerator": 252,
+          "rate": 0.9692307692
+        }
+      }
+    }
+  },
+  "accounting": {
+    "complete_pipeline_rows": 919,
+    "external_inference_api_requests": 0,
+    "external_inference_api_spend_usd": 0.0,
+    "failed_closed": 25,
+    "local_gpu_generations": 6673,
+    "requested_item_slot_pairs": 1040,
+    "style_scrub_skips": 96,
+    "terminal_item_slot_rows": 1040
+  },
+  "analysis_script_sha256": "e181f1a444b48491faa659784de4b76c216554959285314b43d6c38e402c6c3f",
+  "analysis_source_commit": "b154cc8",
+  "bootstrap": {
+    "method": "item-cluster percentile bootstrap; resample item IDs intact and preserve all four slot rows",
+    "quantile": "linear interpolation at rank (B-1)q",
+    "resamples": 10000,
+    "seed": 20260910
+  },
+  "classification": "post_hoc_exploratory_sensitivity",
+  "input_receipts": {
+    "gemma_9b": {
+      "matches_commit_b154cc8": true,
+      "model_id": "google/gemma-2-9b-it",
+      "model_revisions": {
+        "gemma_9b": "27b027bcbb6b1861b02551d5c699d5d07f29610a",
+        "mistral_7b": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+      },
+      "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-29_local_hf_gemma_9b_final/confirmatory_local_hf_gemma_9b.json",
+      "scrubber_slot": "mistral_7b",
+      "sha256": "e58aacea830e4180dbcde3d55d23feb0db25e9adc38dc85215817fafeb39d59c",
+      "status_counts": {
+        "complete": 205,
+        "failed_closed": 0,
+        "skipped_due_to_style_scrub_range": 55
+      },
+      "tokenizer_revision_null_or_absent": true,
+      "tokenizer_revisions": {
+        "gemma_9b": null,
+        "mistral_7b": null
+      },
+      "updated_utc": "2026-11-29T11:43:56.682859+00:00"
+    },
+    "llama_8b": {
+      "matches_commit_b154cc8": true,
+      "model_id": "NousResearch/Hermes-3-Llama-3.1-8B",
+      "model_revisions": {
+        "gemma_9b": "27b027bcbb6b1861b02551d5c699d5d07f29610a",
+        "llama_8b": "896ea440e5a9e6070e3d8a2774daf2b481ab425b"
+      },
+      "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_llama_8b_final/confirmatory_local_hf_llama_8b.json",
+      "scrubber_slot": "gemma_9b",
+      "sha256": "f10a971dc04f9d23862dcc1ffe9a77186526685eb028bfd0a67b9e6fb384164d",
+      "status_counts": {
+        "complete": 244,
+        "failed_closed": 5,
+        "skipped_due_to_style_scrub_range": 11
+      },
+      "tokenizer_revision_null_or_absent": true,
+      "tokenizer_revisions": {
+        "gemma_9b": null,
+        "llama_8b": null
+      },
+      "updated_utc": "2026-11-30T17:02:30.730351+00:00"
+    },
+    "mistral_7b": {
+      "matches_commit_b154cc8": true,
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "model_revisions": {
+        "gemma_9b": "27b027bcbb6b1861b02551d5c699d5d07f29610a",
+        "mistral_7b": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+      },
+      "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-30_local_hf_mistral_7b_final/confirmatory_local_hf_mistral_7b.json",
+      "scrubber_slot": "gemma_9b",
+      "sha256": "e260e4135c1033bfce067a8af26dc96e07681780b6a7b4af2013b22dce7843f8",
+      "status_counts": {
+        "complete": 224,
+        "failed_closed": 20,
+        "skipped_due_to_style_scrub_range": 16
+      },
+      "tokenizer_revision_null_or_absent": true,
+      "tokenizer_revisions": {
+        "gemma_9b": null,
+        "mistral_7b": null
+      },
+      "updated_utc": "2026-11-30T08:51:41.519894+00:00"
+    },
+    "qwen_7b": {
+      "matches_commit_b154cc8": true,
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "model_revisions": {
+        "gemma_9b": "27b027bcbb6b1861b02551d5c699d5d07f29610a",
+        "qwen_7b": "a09a35458c702b33eeacc393d103063234e8bc28"
+      },
+      "path": "research/v9_0_prospective/confirmatory_receipts/2026-11-27_local_hf_qwen_7b_part5/confirmatory_local_hf_qwen_7b.json",
+      "scrubber_slot": "gemma_9b",
+      "sha256": "1506a85383c3f3c17aac30d450ee7ae1bcc06299cd12a906f1cf7cdf4fed8c21",
+      "status_counts": {
+        "complete": 246,
+        "failed_closed": 0,
+        "skipped_due_to_style_scrub_range": 14
+      },
+      "tokenizer_revision_null_or_absent": true,
+      "tokenizer_revisions": null,
+      "updated_utc": "2026-11-27T16:49:00.354136+00:00"
+    }
+  },
+  "input_synthesis": {
+    "matches_commit_b154cc8": true,
+    "path": "research/v9_0_prospective/confirmatory_receipts/CONFIRMATORY_SYNTHESIS_v9.json",
+    "sha256": "11fcbd7723512b09d88b9491b3920edea25fb3118434dae897eed7cf1ce1a2c9"
+  },
+  "item_pool_sha256_from_receipts_and_baseline_synthesis": "128ff78bb6beb1640fa51897ab97dbb9d07dc56de276973d05a48dda524b53d3",
+  "master_lock_sha256_recorded_in_repo_docs": "b3394f637a73ffe835866862d4781cb8928e137c586bd8d79241d9c3713ccbbf",
+  "master_lock_source_file_present_in_checkout": false,
+  "methods_caveats": {
+    "G2_TOST_reference": "one-way item-cluster sandwich with finite correction and t(df=259); 90% percentile item-cluster bootstrap CI reported separately",
+    "inferential_status": "post-hoc exploratory; OSF prospective timestamp absent from these local artifacts",
+    "missing_outcomes": "not imputed; G1/G2 use observed pairs, G3 uses worst-case bounds",
+    "power": "not calculated; no preregistered SESOI/effect-size target",
+    "two_way_cluster_robust_se": "not estimated; prompt-template IDs are absent from the pool and receipts"
+  },
+  "parent_osf_record": {
+    "doi": "10.17605/OSF.IO/NV7DZ",
+    "note": "Existing repository docs name NV7DZ as the consolidated master record, not as a distinct OSF registration ID.",
+    "original_foundation_id": "37H2Y",
+    "record_id_documented_as_consolidated_master": "NV7DZ",
+    "registration_specific_id_in_repo_docs": null
+  },
+  "prospective_registration_status": "local SAP; future prospective use requires an OSF timestamp before collection",
+  "sap_sha256": "6867b8f33366451d0a1e34fac0862c7cebcc2721ba89c4ddbbac239f063d847d",
+  "schema": "designlab-v9_1-exploratory-audit-v1",
+  "scrubber_asymmetry_disclosure": "Gemma is the independent scrubber for Qwen, Llama, and Mistral; Mistral is the scrubber for Gemma. There are two fixed scrubber families, not a sampled scrubber population.",
+  "scrubber_routes": {
+    "gemma_9b": "mistral_7b",
+    "llama_8b": "gemma_9b",
+    "mistral_7b": "gemma_9b",
+    "qwen_7b": "gemma_9b"
+  },
+  "tokenizer_revision_disclosure": {
+    "gemma_9b": {
+      "absent_or_all_null": true,
+      "value": {
+        "gemma_9b": null,
+        "mistral_7b": null
+      }
+    },
+    "llama_8b": {
+      "absent_or_all_null": true,
+      "value": {
+        "gemma_9b": null,
+        "llama_8b": null
+      }
+    },
+    "mistral_7b": {
+      "absent_or_all_null": true,
+      "value": {
+        "gemma_9b": null,
+        "mistral_7b": null
+      }
+    },
+    "qwen_7b": {
+      "absent_or_all_null": true,
+      "value": null
+    }
+  }
+}
