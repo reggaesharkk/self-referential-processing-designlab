@@ -49,6 +49,11 @@ def atomic_text(path: Path, value: str) -> None:
     temporary.replace(path)
 
 
+def sha256_source_file(path: Path) -> str:
+    content = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(content).hexdigest()
+
+
 def load_json(path: Path) -> dict[str, Any]:
     value = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(value, dict):
@@ -63,11 +68,20 @@ def verify_pinned_inputs(baseline_path: Path) -> None:
         V9_DIR / "pilot_b_v9.py": EXPECTED_PILOT_HELPER_SHA256,
         baseline_path: EXPECTED_BASELINE_SHA256,
     }
+    source_paths = {
+        V9_DIR / "confirmatory_v9.py",
+        V9_DIR / "local_hf_confirmatory_v9.py",
+        V9_DIR / "pilot_b_v9.py",
+    }
     for path, expected_hash in expected.items():
         if not path.is_file():
             raise ValueError(f"Required read-only input is missing: {path}")
-        if sha256_file(path) != expected_hash:
-            raise ValueError(f"Pinned read-only input hash mismatch: {path}")
+        actual_hash = sha256_source_file(path) if path in source_paths else sha256_file(path)
+        if actual_hash != expected_hash:
+            raise ValueError(
+                f"Pinned read-only input hash mismatch: {path}; "
+                f"expected {expected_hash}, actual {actual_hash}"
+            )
     baseline = load_json(baseline_path)
     if baseline.get("slot") != EVALUATED_SLOT:
         raise ValueError("Pinned baseline is not the Gemma 9B slot")
@@ -85,11 +99,17 @@ def load_modules() -> tuple[Any, Any]:
     import confirmatory_v9  # noqa: PLC0415
     import local_hf_confirmatory_v9  # noqa: PLC0415
 
-    for module in (confirmatory_v9, local_hf_confirmatory_v9):
-        if sha256_file(Path(module.__file__).resolve()) not in {
-            EXPECTED_DISPATCHER_SHA256, EXPECTED_LOCAL_HF_SHA256
-        }:
-            raise ValueError("A v9.0 module is not the pinned read-only source")
+    expected_by_path = {
+        Path(confirmatory_v9.__file__).resolve(): EXPECTED_DISPATCHER_SHA256,
+        Path(local_hf_confirmatory_v9.__file__).resolve(): EXPECTED_LOCAL_HF_SHA256,
+    }
+    for path, expected_hash in expected_by_path.items():
+        actual_hash = sha256_source_file(path)
+        if actual_hash != expected_hash:
+            raise ValueError(
+                f"Pinned v9.0 module hash mismatch: {path}; "
+                f"expected {expected_hash}, actual {actual_hash}"
+            )
     return confirmatory_v9, local_hf_confirmatory_v9
 
 
