@@ -18,6 +18,9 @@ EXPECTED_POOL_SHA = "128ff78bb6beb1640fa51897ab97dbb9d07dc56de276973d05a48dda524
 LOCK_SHA = "b3394f637a73ffe835866862d4781cb8928e137c586bd8d79241d9c3713ccbbf"
 PARENT_OSF_ID = "NV7DZ"
 PARENT_OSF_DOI = "10.17605/OSF.IO/NV7DZ"
+PHASE7_REGISTRATION_ID = "7CWUZ"
+PHASE7_REGISTRATION_DOI = "10.17605/OSF.IO/7CWUZ"
+OSF_HIERARCHY_DOCUMENTED_DATE = "2026-12-01"
 ALPHA = 0.05
 G1_POOLED_FLOOR = 0.80
 G1_SLOT_FLOOR = 0.70
@@ -434,12 +437,19 @@ def main_analysis(root: Path) -> dict[str, Any]:
         "schema": "designlab-v9_1-exploratory-audit-v1",
         "classification": "post_hoc_exploratory_sensitivity",
         "analysis_source_commit": SOURCE_COMMIT,
-        "prospective_registration_status": "local SAP; future prospective use requires an OSF timestamp before collection",
+        "prospective_registration_status": (
+            "SAP designated for additive filing on 2026-12-01; the OSF registration history is the external evidence of deposit and timestamp"
+        ),
         "parent_osf_record": {
             "record_id_documented_as_consolidated_master": PARENT_OSF_ID,
             "doi": PARENT_OSF_DOI,
-            "registration_specific_id_in_repo_docs": None,
-            "note": "Existing repository docs name NV7DZ as the consolidated master record, not as a distinct OSF registration ID.",
+            "registration_specific_id_in_repo_docs_at_original_audit_snapshot": None,
+            "phase7_registration_id_now_documented": PHASE7_REGISTRATION_ID,
+            "phase7_registration_doi": PHASE7_REGISTRATION_DOI,
+            "phase7_registration_parent_project": PARENT_OSF_ID,
+            "phase7_registration_title": "Phase 7 Study",
+            "hierarchy_documented_on": OSF_HIERARCHY_DOCUMENTED_DATE,
+            "note": "The original audit snapshot did not list a distinct registration ID. The owner tracking ledger supplied the accepted 7CWUZ Phase 7 Study registration under project NV7DZ, now recorded in OSF_LINKS.md, README.md, and the SAP. This later documentation does not change the analysis inputs.",
             "original_foundation_id": "37H2Y",
         },
         "master_lock_sha256_recorded_in_repo_docs": LOCK_SHA,
@@ -502,7 +512,7 @@ def render_report(data: dict[str, Any]) -> str:
         "",
         "## Provenance",
         "",
-        f"- Parent OSF consolidated-master record documented in the repository: {PARENT_OSF_ID} (DOI {PARENT_OSF_DOI}). The docs do not state a separate registration ID.",
+        f"- The original audit snapshot documented {PARENT_OSF_ID} as the consolidated master and 37H2Y as the foundation, but did not list a separate registration ID. On {OSF_HIERARCHY_DOCUMENTED_DATE}, I added the owner-ledger hierarchy to OSF_LINKS.md and README.md: accepted Phase 7 registration {PHASE7_REGISTRATION_ID} (DOI {PHASE7_REGISTRATION_DOI}) under project {PARENT_OSF_ID}. This later provenance note does not change the b154cc8 data or its post-hoc classification.",
         f"- Recorded frozen master-lock digest: {LOCK_SHA}. The lock file itself is absent from this checkout; I verified the digest from the readiness docs only.",
         f"- Item-pool digest in all receipts and the baseline synthesis: {EXPECTED_POOL_SHA}.",
         "- All four receipt JSONs and the baseline synthesis were byte-verified against commit b154cc8 before analysis.",

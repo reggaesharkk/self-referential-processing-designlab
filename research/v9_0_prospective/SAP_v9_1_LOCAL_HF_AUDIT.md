@@ -1,17 +1,28 @@
 # v9.1 Local-HF Audit Analysis Plan
 
-> **Post-hoc boundary:** The four-slot local-HF results archived at commit b154cc8 had already been observed before I wrote this plan. Applying Gates G1–G3 to those results is a **post-hoc exploratory and sensitivity evaluation**, not a preregistered confirmatory analysis. I will treat the OSF registration timestamp for this plan as the prospective boundary: only runs collected after the plan is timestamped on OSF may be described as prospectively governed by these gates. This local file and its Git commit do not themselves create an OSF timestamp.
+> **Post-hoc boundary:** I had already observed the four-slot local-HF results archived at commit `b154cc8` before this plan. Applying Gates G1–G3 to those results is a **post-hoc exploratory and sensitivity evaluation**, not a preregistered confirmatory analysis. On 2026-12-01, I am filing this plan as an additive v9.1 update to the accepted Phase 7 Study registration `7CWUZ` under project `NV7DZ`. Only runs collected after OSF records this update may be described as prospectively governed by these gates; this local file and its Git commit do not themselves create the OSF timestamp.
+
+## OSF record hierarchy and v9.1 filing
+
+I keep the OSF project IDs separate from their registration IDs. The project dates and times below are transcribed from my OSF tracking ledger; it does not specify a time zone.
+
+| Project | Created | Updated | Registration | Notes |
+| --- | --- | --- | --- | --- |
+| [93DUA](https://osf.io/93dua/) | 14 Sep 2026, 2:02 AM | 18 Sep 2026, 11:29 PM | [37H2Y](https://doi.org/10.17605/OSF.IO/37H2Y), registered 14 Sep, 3:14 AM | Project and DOI-bearing registration. |
+| [8YHWF](https://osf.io/8yhwf/) | 17 Sep 2026, 2:07 AM | 24 Sep 2026, 2:42 PM | None; no DOI | Holds the main and Gate 5 work ZIPs. |
+| [NV7DZ](https://doi.org/10.17605/OSF.IO/NV7DZ) | 24 Sep 2026, 3:04 PM | 24 Sep 2026, 3:49 PM | [7CWUZ](https://doi.org/10.17605/OSF.IO/7CWUZ), registered 24 Sep, 3:48 PM | Accepted Phase 7 Study registration under this project. |
+| [UKZQR](https://osf.io/ukzqr/) | 17 Sep 2026, 5:44 PM | 27 Sep 2026, 10:31 AM | [NRQG7](https://doi.org/10.17605/OSF.IO/NRQG7), registered 24 Sep, 3:31 PM | Project and DOI-bearing registration. |
+| [ND4Z2](https://osf.io/nd4z2/) | Not recorded | Not recorded | None; no DOI | Empty placeholder. |
+
+`7CWUZ` is the accepted Phase 7 Study registration under project `NV7DZ`. On 2026-12-01, I am filing this SAP as an additive v9.1 update to `7CWUZ`. This filing supplements that registration; it does not rewrite the frozen v8.6.3 protocol or make runs already observed at `b154cc8` prospective. The OSF registration history is the external receipt of the filing; this Git repository preserves the SAP copy and its version history.
 
 ## Parent record and frozen-lock provenance
 
-I verified the following identifiers from the repository's existing OSF_LINKS.md, root README.md, and research/v8_6_3_readiness/README.md:
+I verified the consolidated project and registration identifiers against my OSF tracking ledger and documented them in OSF_LINKS.md and the root README.md. The registration ID is `7CWUZ`, under parent project `NV7DZ`; I do not conflate the project ID with the registration ID.
 
-- Parent OSF record documented as the **consolidated master**: OSF.IO/NV7DZ, DOI 10.17605/OSF.IO/NV7DZ.
-- Original foundation record: OSF.IO/37H2Y, DOI 10.17605/OSF.IO/37H2Y.
-- A distinct OSF registration identifier is **not separately stated** in those repository documents. I do not relabel the consolidated-master record ID as a registration ID.
-- The readiness record documents the recovered MASTER_LOCK_v8_6_3.md SHA-256 as  b3394f637a73ffe835866862d4781cb8928e137c586bd8d79241d9c3713ccbbf. I verified that recorded digest against the repository docs; the lock itself is not present in this checkout, so I did not recalculate or modify it.
+The readiness record documents the recovered MASTER_LOCK_v8_6_3.md SHA-256 as `b3394f637a73ffe835866862d4781cb8928e137c586bd8d79241d9c3713ccbbf`. I verified that recorded digest against the repository docs; the lock itself is not present in this checkout, so I did not recalculate or modify it.
 
-This analysis is an additive v9 local-HF sensitivity plan. It does not amend, reproduce, or replace the frozen v8.6.3 protocol or its OSF record.
+This analysis is an additive v9 local-HF sensitivity plan. It does not rewrite or replace the frozen v8.6.3 protocol or its earlier OSF record.
 
 ## Data and outcome definitions
 

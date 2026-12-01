@@ -370,7 +370,7 @@
     "style_scrub_skips": 96,
     "terminal_item_slot_rows": 1040
   },
-  "analysis_script_sha256": "e181f1a444b48491faa659784de4b76c216554959285314b43d6c38e402c6c3f",
+  "analysis_script_sha256": "bb07977c43f3fd70e2d3b09adf1395d2a46839328240d7e86f3f5e255a71b12e",
   "analysis_source_commit": "b154cc8",
   "bootstrap": {
     "method": "item-cluster percentile bootstrap; resample item IDs intact and preserve all four slot rows",
@@ -483,13 +483,18 @@
   },
   "parent_osf_record": {
     "doi": "10.17605/OSF.IO/NV7DZ",
-    "note": "Existing repository docs name NV7DZ as the consolidated master record, not as a distinct OSF registration ID.",
+    "hierarchy_documented_on": "2026-12-01",
+    "note": "The original audit snapshot did not list a distinct registration ID. The owner tracking ledger supplied the accepted 7CWUZ Phase 7 Study registration under project NV7DZ, now recorded in OSF_LINKS.md, README.md, and the SAP. This later documentation does not change the analysis inputs.",
     "original_foundation_id": "37H2Y",
+    "phase7_registration_doi": "10.17605/OSF.IO/7CWUZ",
+    "phase7_registration_id_now_documented": "7CWUZ",
+    "phase7_registration_parent_project": "NV7DZ",
+    "phase7_registration_title": "Phase 7 Study",
     "record_id_documented_as_consolidated_master": "NV7DZ",
-    "registration_specific_id_in_repo_docs": null
+    "registration_specific_id_in_repo_docs_at_original_audit_snapshot": null
   },
-  "prospective_registration_status": "local SAP; future prospective use requires an OSF timestamp before collection",
-  "sap_sha256": "6867b8f33366451d0a1e34fac0862c7cebcc2721ba89c4ddbbac239f063d847d",
+  "prospective_registration_status": "SAP designated for additive filing on 2026-12-01; the OSF registration history is the external evidence of deposit and timestamp",
+  "sap_sha256": "c5b1ab6cde4ff5ea25c6fdb2449f2510d7552461d154ca1fdba460347d2a16e9",
   "schema": "designlab-v9_1-exploratory-audit-v1",
   "scrubber_asymmetry_disclosure": "Gemma is the independent scrubber for Qwen, Llama, and Mistral; Mistral is the scrubber for Gemma. There are two fixed scrubber families, not a sampled scrubber population.",
   "scrubber_routes": {

@@ -4,7 +4,7 @@
 
 ## Provenance
 
-- Parent OSF consolidated-master record documented in the repository: NV7DZ (DOI 10.17605/OSF.IO/NV7DZ). The docs do not state a separate registration ID.
+- The original audit snapshot documented NV7DZ as the consolidated master and 37H2Y as the foundation, but did not list a separate registration ID. On 2026-12-01, I added the owner-ledger hierarchy to OSF_LINKS.md and README.md: accepted Phase 7 registration 7CWUZ (DOI 10.17605/OSF.IO/7CWUZ) under project NV7DZ. This later provenance note does not change the b154cc8 data or its post-hoc classification.
 - Recorded frozen master-lock digest: b3394f637a73ffe835866862d4781cb8928e137c586bd8d79241d9c3713ccbbf. The lock file itself is absent from this checkout; I verified the digest from the readiness docs only.
 - Item-pool digest in all receipts and the baseline synthesis: 128ff78bb6beb1640fa51897ab97dbb9d07dc56de276973d05a48dda524b53d3.
 - All four receipt JSONs and the baseline synthesis were byte-verified against commit b154cc8 before analysis.
