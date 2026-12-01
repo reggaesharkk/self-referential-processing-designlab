@@ -22,11 +22,11 @@ I keep five project records distinct from their registrations. The dates and tim
 | --- | --- | --- | --- | --- |
 | [93DUA](https://osf.io/93dua/) | 14 Sep 2026, 2:02 AM | 18 Sep 2026, 11:29 PM | [37H2Y](https://doi.org/10.17605/OSF.IO/37H2Y), registered 14 Sep, 3:14 AM | DOI-bearing registration. |
 | [8YHWF](https://osf.io/8yhwf/) | 17 Sep 2026, 2:07 AM | 24 Sep 2026, 2:42 PM | None; no DOI | Main ZIP and Gate 5 work ZIP archive. |
-| [NV7DZ](https://doi.org/10.17605/OSF.IO/NV7DZ) | 24 Sep 2026, 3:04 PM | 24 Sep 2026, 3:49 PM | [7CWUZ](https://doi.org/10.17605/OSF.IO/7CWUZ), registered 24 Sep, 3:48 PM | Accepted Phase 7 Study registration. |
+| [NV7DZ](https://doi.org/10.17605/OSF.IO/NV7DZ) | 24 Sep 2026, 3:04 PM | 24 Sep 2026, 3:49 PM | [7CWUZ](https://doi.org/10.17605/OSF.IO/7CWUZ), Phase 7 Study; [XU3WA](https://doi.org/10.17605/OSF.IO/XU3WA), Open-Ended, registered 1 Dec 2026 | Consolidated master project and parent of both registrations. |
 | [UKZQR](https://osf.io/ukzqr/) | 17 Sep 2026, 5:44 PM | 27 Sep 2026, 10:31 AM | [NRQG7](https://doi.org/10.17605/OSF.IO/NRQG7), registered 24 Sep, 3:31 PM | DOI-bearing registration. |
 | [ND4Z2](https://osf.io/nd4z2/) | Not recorded | Not recorded | None; no DOI | Empty placeholder. |
 
-I identify `7CWUZ` as my accepted Phase 7 Study registration under `NV7DZ`. On 2026-12-01, I am filing my v9.1 local-HF analysis plan as an additive update to `7CWUZ`; it does not replace the registration or rewrite the frozen v8.6.3 protocol. [v9.1 analysis plan](research/v9_0_prospective/SAP_v9_1_LOCAL_HF_AUDIT.md)
+I identify `7CWUZ` as my accepted Phase 7 Study registration under `NV7DZ`. I registered the Open-Ended Registration [XU3WA](https://doi.org/10.17605/OSF.IO/XU3WA) under `NV7DZ` on 2026-12-01. It extends the lineage of `7CWUZ` and foundation registration `37H2Y`, freezes the v9.1 exploratory evaluation at commits `b154cc8` and `744bb35`, and sets the timestamped prospective boundary for local-HF runs executed after 2026-12-01. It does not retroactively make the earlier results prospective. [v9.1 analysis plan](research/v9_0_prospective/SAP_v9_1_LOCAL_HF_AUDIT.md)
 
 Collection under v8.6.3 is paused. I pinned all 12 open-weight model sources, but the audit still required final model deployments, closed-provider snapshot evidence, endpoint checks, and a locked runtime. I track the later v9 work under its own model and analysis rules.
 
@@ -48,7 +48,7 @@ I processed all 260 pool items in each of four local-HF model slots. That gives 
 
 Rates use observed binary digits; denominators vary because skipped and failed-closed rows have missing outcomes. The full report includes percentages, all four outcome patterns, domain-by-domain results, and worst-case bounds over the full requested pool.
 
-I do not describe the runs archived at `b154cc8` as preregistered results: I observed them before the 2026-12-01 v9.1 filing. My new SAP sets out G1–G3 as an additive update to `7CWUZ`; applying those gates to `b154cc8` remains post-hoc exploratory/sensitivity analysis. The archived receipts also lack prompt-template cluster IDs and tokenizer revision IDs are absent or null.
+I do not describe the runs archived at `b154cc8` as preregistered results: they were observed before XU3WA was registered. XU3WA freezes the v9.1 exploratory evaluation recorded at `b154cc8` / `744bb35`; applying G1–G3 to those results remains post-hoc exploratory/sensitivity analysis. Its timestamped prospective boundary applies to local-HF runs executed after 2026-12-01 under the registered definitions. The archived receipts also lack prompt-template cluster IDs, and tokenizer revision IDs are absent or null.
 
 [Read my complete v9 results report](research/v9_0_prospective/CONFIRMATORY_RESULTS_v9.md) · [Machine-readable synthesis](research/v9_0_prospective/confirmatory_receipts/CONFIRMATORY_SYNTHESIS_v9.json) · [Final SHA-256 list](research/v9_0_prospective/SHA256SUMS_v9_FINAL.txt)
 

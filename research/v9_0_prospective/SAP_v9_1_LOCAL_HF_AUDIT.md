@@ -1,6 +1,6 @@
 # v9.1 Local-HF Audit Analysis Plan
 
-> **Post-hoc boundary:** I had already observed the four-slot local-HF results archived at commit `b154cc8` before this plan. Applying Gates G1–G3 to those results is a **post-hoc exploratory and sensitivity evaluation**, not a preregistered confirmatory analysis. On 2026-12-01, I am filing this plan as an additive v9.1 update to the accepted Phase 7 Study registration `7CWUZ` under project `NV7DZ`. Only runs collected after OSF records this update may be described as prospectively governed by these gates; this local file and its Git commit do not themselves create the OSF timestamp.
+> **Post-hoc boundary:** I observed the four-slot local-HF results archived at `b154cc8` before the Open-Ended Registration `XU3WA` was registered on 2026-12-01. Applying Gates G1–G3 to those results is a **post-hoc exploratory and sensitivity evaluation**, not a preregistered confirmatory analysis. XU3WA freezes the v9.1 exploratory evaluation recorded at `b154cc8` / `744bb35` and provides the timestamped prospective boundary for local-HF runs executed after 2026-12-01 under the registered definitions.
 
 ## OSF record hierarchy and v9.1 filing
 
@@ -10,15 +10,15 @@ I keep the OSF project IDs separate from their registration IDs. The project dat
 | --- | --- | --- | --- | --- |
 | [93DUA](https://osf.io/93dua/) | 14 Sep 2026, 2:02 AM | 18 Sep 2026, 11:29 PM | [37H2Y](https://doi.org/10.17605/OSF.IO/37H2Y), registered 14 Sep, 3:14 AM | Project and DOI-bearing registration. |
 | [8YHWF](https://osf.io/8yhwf/) | 17 Sep 2026, 2:07 AM | 24 Sep 2026, 2:42 PM | None; no DOI | Holds the main and Gate 5 work ZIPs. |
-| [NV7DZ](https://doi.org/10.17605/OSF.IO/NV7DZ) | 24 Sep 2026, 3:04 PM | 24 Sep 2026, 3:49 PM | [7CWUZ](https://doi.org/10.17605/OSF.IO/7CWUZ), registered 24 Sep, 3:48 PM | Accepted Phase 7 Study registration under this project. |
+| [NV7DZ](https://doi.org/10.17605/OSF.IO/NV7DZ) | 24 Sep 2026, 3:04 PM | 24 Sep 2026, 3:49 PM | [7CWUZ](https://doi.org/10.17605/OSF.IO/7CWUZ), Phase 7 Study; [XU3WA](https://doi.org/10.17605/OSF.IO/XU3WA), Open-Ended, registered 1 Dec 2026 | Parent project for both registrations. |
 | [UKZQR](https://osf.io/ukzqr/) | 17 Sep 2026, 5:44 PM | 27 Sep 2026, 10:31 AM | [NRQG7](https://doi.org/10.17605/OSF.IO/NRQG7), registered 24 Sep, 3:31 PM | Project and DOI-bearing registration. |
 | [ND4Z2](https://osf.io/nd4z2/) | Not recorded | Not recorded | None; no DOI | Empty placeholder. |
 
-`7CWUZ` is the accepted Phase 7 Study registration under project `NV7DZ`. On 2026-12-01, I am filing this SAP as an additive v9.1 update to `7CWUZ`. This filing supplements that registration; it does not rewrite the frozen v8.6.3 protocol or make runs already observed at `b154cc8` prospective. The OSF registration history is the external receipt of the filing; this Git repository preserves the SAP copy and its version history.
+`7CWUZ` is the accepted Phase 7 Study registration under project `NV7DZ`. I registered the Open-Ended Registration `XU3WA` (DOI `10.17605/OSF.IO/XU3WA`) on 2026-12-01 under `NV7DZ`, extending the lineage of `7CWUZ` and foundation registration `37H2Y`. XU3WA freezes the v9.1 exploratory evaluation recorded at `b154cc8` / `744bb35`. Its timestamp is the prospective boundary for local-HF runs executed after 2026-12-01. It does not retroactively change the status of the already-observed `b154cc8` data.
 
 ## Parent record and frozen-lock provenance
 
-I verified the consolidated project and registration identifiers against my OSF tracking ledger and documented them in OSF_LINKS.md and the root README.md. The registration ID is `7CWUZ`, under parent project `NV7DZ`; I do not conflate the project ID with the registration ID.
+I verified the project and registration identifiers against my OSF tracking ledger and documented them in OSF_LINKS.md and the root README.md. The accepted Phase 7 Study registration is `7CWUZ`; the Open-Ended v9.1 registration is `XU3WA`. Both sit under consolidated master project `NV7DZ`; I keep the project and registration IDs distinct.
 
 The readiness record documents the recovered MASTER_LOCK_v8_6_3.md SHA-256 as `b3394f637a73ffe835866862d4781cb8928e137c586bd8d79241d9c3713ccbbf`. I verified that recorded digest against the repository docs; the lock itself is not present in this checkout, so I did not recalculate or modify it.
 
@@ -57,7 +57,7 @@ With the archived counts, the pooled bound is expected to be [876/1040, 997/1040
 
 ## Interpretation and limits
 
-This is explicitly exploratory for commit b154cc8; passing a numerical gate here cannot retroactively make the observed runs preregistered. A future run is prospectively governed by this plan only after an OSF timestamp exists and the registration identifies the same gates, inputs, and analysis version before data collection.
+This is explicitly exploratory for commit `b154cc8`; passing a numerical gate here cannot retroactively make the observed runs preregistered. XU3WA provides the timestamped prospective boundary. A local-HF run executed after 2026-12-01 is prospectively governed by these rules only if it follows the definitions, inputs, and analysis version frozen by the registration.
 
 The item pool has no prompt-template identifier, so I cannot estimate two-way item-and-template cluster-robust standard errors from these records. The item-cluster bootstrap and one-way item-clustered TOST calculations do not solve that missing template dimension. The protocol also uses two fixed utility scrubber routes: Gemma scrubs Qwen, Llama, and Mistral, while Mistral scrubs Gemma. I report these fixed routes and do not generalize across a scrubber population.
 
