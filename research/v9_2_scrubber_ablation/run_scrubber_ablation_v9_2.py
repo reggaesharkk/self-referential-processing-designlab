@@ -136,6 +136,63 @@ def install_ablation_adapter(module: Any, output_path: Path, provenance: dict[st
         "historical_control_sha256": EXPECTED_BASELINE_SHA256,
         "item_pool_sha256": EXPECTED_POOL_SHA256,
     }
+    policy["chat_template_compatibility"] = {
+        "strategy": "fold_system_instructions_into_first_user_message",
+        "trigger": "template exception explicitly says the system role is unsupported",
+        "format": "System instructions: <original system text>, then a blank line, then User request: <original first user text>",
+    }
+
+    fallback_stats = {"attempt_count": 0, "success_count": 0}
+
+    def apply_chat_template_safe(tokenizer: Any, messages: list[dict[str, str]]) -> Any:
+        """Preserve system semantics when a tokenizer rejects the system role."""
+        try:
+            return tokenizer.apply_chat_template(
+                messages,
+                tokenize=True,
+                add_generation_prompt=True,
+                return_tensors="pt",
+            )
+        except Exception as exc:
+            error_text = str(exc).casefold()
+            unsupported_role = (
+                "system" in error_text
+                and any(term in error_text for term in (
+                    "not supported", "unsupported", "unknown role", "unrecognized role",
+                ))
+            )
+            system_messages = [
+                message["content"] for message in messages
+                if message.get("role") == "system"
+            ]
+            user_positions = [
+                index for index, message in enumerate(messages)
+                if message.get("role") == "user"
+            ]
+            if not unsupported_role or not system_messages or not user_positions:
+                raise
+
+            adapted = [dict(message) for message in messages if message.get("role") != "system"]
+            adapted_user_index = next(
+                index for index, message in enumerate(adapted)
+                if message.get("role") == "user"
+            )
+            original_user = adapted[adapted_user_index]["content"]
+            preserved_system = "\n\n".join(system_messages)
+            adapted[adapted_user_index]["content"] = (
+                "System instructions:\n" + preserved_system
+                + "\n\nUser request:\n" + original_user
+            )
+            fallback_stats["attempt_count"] += 1
+            encoded = tokenizer.apply_chat_template(
+                adapted,
+                tokenize=True,
+                add_generation_prompt=True,
+                return_tensors="pt",
+            )
+            fallback_stats["success_count"] += 1
+            return encoded
+
     module.POLICY = policy
     module.POLICY_SHA256 = hashlib.sha256(
         json.dumps(policy, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
@@ -177,6 +234,13 @@ def install_ablation_adapter(module: Any, output_path: Path, provenance: dict[st
                 "v9_2_domain2_digit_evaluation_v1": "domain2_digit_evaluation",
             },
         }
+        report["chat_template_compatibility"] = {
+            "strategy": "fold_system_instructions_into_first_user_message",
+            "system_instructions_preserved": True,
+            "first_user_message_preserved": True,
+            "fallback_attempt_count": 0,
+            "fallback_success_count": 0,
+        }
         report["runner_source_sha256"] = wrapper_hash
         report["upstream_v9_0_runner_source_sha256"] = upstream_hash
         report["runner_source_sha256_history"] = list(dict.fromkeys(
@@ -195,12 +259,16 @@ def install_ablation_adapter(module: Any, output_path: Path, provenance: dict[st
         repair_attempt: int = 0,
     ) -> tuple[dict[str, Any], str]:
         start = len(report["calls"])
+        fallback_attempts_before = fallback_stats["attempt_count"]
+        fallback_successes_before = fallback_stats["success_count"]
         try:
             return original_call(
                 runtime, report, tested_slot, generation_slot, item_id,
                 stage, messages, repair_attempt=repair_attempt,
             )
         finally:
+            fallback_attempted = fallback_stats["attempt_count"] > fallback_attempts_before
+            fallback_succeeded = fallback_stats["success_count"] > fallback_successes_before
             for call in report["calls"][start:]:
                 call["prompt_template_id"] = template_id(stage, repair_attempt)
                 call["tested_model_revision"] = report.get("model_revisions", {}).get(tested_slot)
@@ -210,6 +278,17 @@ def install_ablation_adapter(module: Any, output_path: Path, provenance: dict[st
                     if stage == "utility_style_scrub" and tested_slot == EVALUATED_SLOT
                     else None
                 )
+                call["chat_template_fallback_attempted"] = fallback_attempted
+                call["system_role_folded_into_user"] = fallback_succeeded
+            compatibility = report.setdefault("chat_template_compatibility", {})
+            compatibility["fallback_attempt_count"] = sum(
+                bool(call.get("chat_template_fallback_attempted"))
+                for call in report.get("calls", [])
+            )
+            compatibility["fallback_success_count"] = sum(
+                bool(call.get("system_role_folded_into_user"))
+                for call in report.get("calls", [])
+            )
 
     def run_item(runtime: Any, report: dict[str, Any], slot: str, item: dict[str, Any]) -> dict[str, Any]:
         row = original_item(runtime, report, slot, item)
@@ -223,6 +302,9 @@ def install_ablation_adapter(module: Any, output_path: Path, provenance: dict[st
         row["scrubber_slot"] = SCRUBBER_SLOT
         row["scrubber_model_revision"] = report.get("model_revisions", {}).get(SCRUBBER_SLOT)
         row["scrubber_tokenizer_revision"] = report.get("tokenizer_revisions", {}).get(SCRUBBER_SLOT)
+        row["system_role_folded_into_user"] = any(
+            call.get("system_role_folded_into_user") for call in item_calls
+        )
         return row
 
     def atomic_write(path: Path, value: dict[str, Any]) -> None:
@@ -232,6 +314,7 @@ def install_ablation_adapter(module: Any, output_path: Path, provenance: dict[st
             atomic_text(Path(str(path) + ".sha256"), f"{digest}  {Path(path).name}\n")
 
     module._build_initial_report = build_report
+    module._apply_chat_template_safe = apply_chat_template_safe
     module._call_generation = call_generation
     module._run_item = run_item
     module._atomic_write_json = atomic_write

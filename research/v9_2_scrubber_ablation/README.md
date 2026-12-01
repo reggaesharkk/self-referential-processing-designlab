@@ -31,6 +31,8 @@ The SAP references OSF Open-Ended Registration XU3WA under NV7DZ. Before any mod
 
 The runner is dry-run by default. Supply the local, verified 260-item pool file explicitly. It writes one item checkpoint at a time under receipts and maintains a matching SHA-256 sidecar. Its only model-generation path is the local Hugging Face backend; it does not read API keys or send provider requests.
 
+For Gemma tokenizers that reject a `system` role, the v9.2 adapter applies a compatibility fallback in memory: it preserves the complete system instructions and first user message, then places both into the first user turn with clear labels. The run receipt records each call where that fallback was attempted and succeeded. This adapts prompt formatting only; it does not change the instruction or user text. The frozen v9.0 source remains hash-pinned and untouched.
+
 Example dry run from the repository root:
 
     python research/v9_2_scrubber_ablation/run_scrubber_ablation_v9_2.py --items items_pool_v1.json
