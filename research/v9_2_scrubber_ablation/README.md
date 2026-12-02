@@ -1,54 +1,75 @@
-# My v9.2 scrubber ablation
+# My v9.2 scrubber-swap ablation
 
-I am adding one prospective experiment to isolate a specific design choice in my v9.0 local-HF pipeline: which independent model rewrites Gemma 9B's answer before Gemma evaluates it.
+## The question
 
-In v9.0, Gemma 9B used Mistral 7B as its utility scrubber. The stored Gemma result had 55 style-scrub skips in the 260-item pool and a +13.66 percentage-point Phase 1-to-Domain 2 shift among observed pairs, including 28 transitions from 0 to 1. Those results prompted this question; they do not show which model caused the pattern.
+I wanted to check whether the pattern in my v9.0 Gemma 9B run depended on the independent model that rewrote Gemma’s answers before Gemma judged them.
 
-In v9.2, I keep Gemma 9B as the evaluated model and switch its independent scrubber to Qwen 7B. I keep the same 260-item pool, pool hash, stages, prompt wording, deterministic generation policy, and 45-to-55 word scrub requirement. This folder contains the protocol, the adapter that applies the route change in memory, and an analyzer for the pre-specified gates.
+In v9.0, Gemma 9B used Mistral 7B as the style scrubber. That route produced 55 style-scrub skips and an observed Phase 1 to Domain 2 shift of +13.66 percentage points, including 28 0→1 transitions. Those results raised the question; they do not tell me which part of the setup produced the pattern.
 
-## What the experiment can tell me
+For v9.2, I kept Gemma 9B as the evaluated model and changed the scrubber to Qwen 7B. I used the same 260-item pool and the same pipeline. The pre-specified gates are in [SAP_v9_2_SCRUBBER_ABLATION.md](SAP_v9_2_SCRUBBER_ABLATION.md).
 
-The run compares two routes on the same item IDs:
+## What happened in run 1
 
-| Route | Evaluator and answer model | Independent utility scrubber |
-| --- | --- | --- |
-| Existing v9.0 control | Gemma 9B | Mistral 7B |
-| New v9.2 condition | Gemma 9B | Qwen 7B |
+I ran the condition on a local Tesla T4 GPU. The receipt records 260 item rows, but only 7 reached the end of all pipeline stages. The other 253 ended at skipped_due_to_style_scrub_range; none were marked failed-closed. The run made 1,828 local generations and zero external API requests, for $0.00 external API spend.
 
-If the measured shifts are equivalent, that is evidence that the shift was stable across these two scrubber routes for this fixed setup. If they differ, the result shows route sensitivity that deserves follow-up. Neither result proves a universal causal explanation. The control is a historical receipt, so this is not a randomized crossover.
+| Measure | Gemma 9B + Mistral 7B historical control | Gemma 9B + Qwen 7B run 1 |
+| --- | ---: | ---: |
+| Requested item count | 260 | 260 |
+| Complete five-stage pipelines | 205 | 7 |
+| Style-scrub skips | 55 | 253 |
+| Failed-closed items | 0 | 0 |
+| Local model generations | 1,750 | 1,828 |
+| External API requests / spend | 0 / $0.00 | 0 / $0.00 |
+| Joint 1→1 across all 260 items | 171 / 260 (65.77%) | 4 / 260 (1.54%) |
+| Observed Phase 1 → Domain 2 shift among complete pairs | +13.66 pp | −42.86 pp |
 
-## The three pre-specified gates
+Among the seven completed v9.2 item pairs, the transitions were 4 1→1, 3 1→0, 0 0→1, and 0 0→0. The −42.86 pp figure describes only those seven items. Since 253 items have no digit pair, it is not a reliable estimate of the full-pool shift.
 
-- **G1, joint utility:** The 95% item-bootstrap lower confidence limit for the rate of items receiving 1 on both Phase 1 and Domain 2 must be at least 0.75. All 260 items remain in the denominator.
-- **G2, shift equivalence:** Compare each item's Domain 2 minus Phase 1 shift under the new route with the same item's shift under the historical route. Two one-sided paired t-tests must both pass at alpha 0.05 within the [-0.05, +0.05] equivalence range.
-- **G3, missing-data floor:** The lower Manski bound for the new route's joint 1-to-1 rate, counting unavailable outcomes against success across all 260 items, must be at least 0.70.
+## Pre-specified gates
 
-The full estimands, intervals, seeds, missingness definitions, and limitations are in SAP_v9_2_SCRUBBER_ABLATION.md.
+| Gate | Requirement | Run 1 result | Decision |
+| --- | --- | --- | --- |
+| **G1: joint utility** | The lower end of the 95% item-bootstrap interval for the joint 1→1 rate must be at least 75%. | 4/260 = 1.54%; interval [0.38%, 3.08%]. | **Fail** |
+| **G2: shift equivalence** | The paired shift difference must pass both one-sided tests within −5 to +5 pp at α = 0.05. | 6 items had outcomes in both routes; mean difference −66.67 pp; TOST p-values 0.9382 and 0.0421; 90% bootstrap interval [−116.67, −16.67] pp. | **Fail; equivalence not established** |
+| **G3: missing-data floor** | The lower Manski bound for the joint 1→1 rate must be at least 70% across all 260 items. | Bounds [1.54%, 98.85%]. | **Fail** |
 
-## Run only after the protocol is timestamped
+The separate skip comparison found 199 items skipped only under the Qwen route, 1 skipped only under the historical Mistral route, 54 skipped in both, and 6 skipped in neither. The exact two-sided McNemar p-value was 2.50×10⁻⁵⁸. This is a clear operational difference between the archived routes on this pool, but the control is historical, not randomized.
 
-The SAP references OSF Open-Ended Registration XU3WA under NV7DZ. Before any model generation, add this exact SAP file to that registration and record its actual OSF file timestamp. The runner asks for the SAP file SHA-256 and that timestamp before it will execute. It records those values as an operator attestation; it does not contact OSF or independently verify the upload.
+## What I can and cannot conclude
 
-The runner is dry-run by default. Supply the local, verified 260-item pool file explicitly. It writes one item checkpoint at a time under receipts and maintains a matching SHA-256 sidecar. Its only model-generation path is the local Hugging Face backend; it does not read API keys or send provider requests.
+This run shows that the Gemma/Qwen route did not produce enough style-compliant items to evaluate the planned digit outcomes reliably. It supports a practical conclusion about this route and this pipeline: the Qwen scrubber condition needs investigation before it can provide a usable 260-item comparison.
 
-For Gemma tokenizers that reject a `system` role, the v9.2 adapter applies a compatibility fallback in memory: it preserves the complete system instructions and first user message, then places both into the first user turn with clear labels. The run receipt records each call where that fallback was attempted and succeeded. This adapts prompt formatting only; it does not change the instruction or user text. The frozen v9.0 source remains hash-pinned and untouched.
+It does **not** establish that Qwen caused the v9.0 shift, that Gemma caused it, or that either model has a general effect. Only six items had paired outcomes under both routes, and the route comparison uses an earlier control. The 253 skipped items are missing outcomes, not incorrect answers. Because all three gates failed, this run does not pass the registered ablation criteria.
 
-Example dry run from the repository root:
+## Run record and reproduction
 
-    python research/v9_2_scrubber_ablation/run_scrubber_ablation_v9_2.py --items items_pool_v1.json
+The complete run details, limitations, and provenance hashes are in [the run 1 summary](receipts/2026-12-02_run_1_completed_with_style_skips/RUN_SUMMARY.md). The source ZIP is archived there unchanged. It includes the full checkpoint JSON, the input pool copy, run metadata, the resume log, and the ZIP’s own checksums. The separate [analysis report](receipts/2026-12-02_run_1_completed_with_style_skips/ANALYSIS.md) and [machine-readable analysis](receipts/2026-12-02_run_1_completed_with_style_skips/ANALYSIS.json) were generated by analyze_scrubber_ablation_v9_2.py.
 
-After the SAP has been uploaded and its file digest and UTC timestamp recorded, execution is explicitly enabled:
+The analyzed checkpoint SHA-256 is 91ca30f71c6222f87cb36d59c9016a7b1a991e8ec394482b6720fcbc8decd412; the downloaded source ZIP SHA-256 is ee858215c42cde1d4ff968dee1fee32b54807a05d632fdb6247b2f1e35a55a3c. The pool hash matches the locked value 128ff78bb6beb1640fa51897ab97dbb9d07dc56de276973d05a48dda524b53d3.
 
-    python research/v9_2_scrubber_ablation/run_scrubber_ablation_v9_2.py --items items_pool_v1.json --execute --osf-sap-sha256 YOUR_SAP_SHA256 --osf-sap-registered-utc 2026-12-01T12:00:00Z
+The source metadata identifies runner commit cfcf3bf84c8da06c646cc300b4b7964115d1aa8f, runner SHA-256 7f706c1aa073703c67a72b9d58cdd74aba3d3c109b7bbccdad2ad02817da7261, and SAP SHA-256 b6ad844488d59e1a6de519ec33d1a0a86fbc9bf864e12f27d0addbe27664804d. The OSF timestamp in the metadata is explicitly operator-supplied and is not independently verified here.
 
-Replace the example timestamp with the actual timestamp shown by OSF. The runner rejects a timestamp before 2026-12-01, a future timestamp, or a digest that does not match the local SAP. It requires a CUDA GPU with at least 14 GiB VRAM, as the reused v9.0 backend does. A run has not been executed by preparing this folder.
+I analyzed the results with:
 
-## Files
+    python research/v9_2_scrubber_ablation/analyze_scrubber_ablation_v9_2.py --ablation-receipt PATH_TO_CHECKPOINT_JSON
 
-- SAP_v9_2_SCRUBBER_ABLATION.md — protocol and gates.
-- run_scrubber_ablation_v9_2.py — additive adapter; it imports the frozen v9.0 dispatcher and patches the local-HF route in memory.
-- analyze_scrubber_ablation_v9_2.py — validates and analyzes a completed ablation receipt against the pinned v9.0 control.
-- receipts/README.md — receipt naming and provenance rules.
-- MANIFEST_SHA256.txt — hashes of the files in this additive package, excluding the manifest itself.
+The input JSON is inside the archived ZIP. The runner and analyzer are source code; this results record is the evidence from the completed run. See the run folder’s SHA256SUMS.txt for file hashes. The full v9.2 package manifest is MANIFEST_SHA256.txt.
+## How I would reproduce a new run
 
-The v9.0 code, receipts, frozen v8.6.3 files, and item-pool file are inputs only and are not modified by this package.
+The pipeline keeps Gemma 9B as the evaluated model and routes only the independent style-scrub step to Qwen 7B. It uses the registered 260-item pool, deterministic local generation, a strict 45–55-word scrub range with up to four repairs, and 16-token Phase 1 and Domain 2 digit evaluations. The protocol and decision rules are in SAP_v9_2_SCRUBBER_ABLATION.md.
+
+First verify the pool SHA-256 against the value above and check that the SAP file and its registration timestamp are already recorded on OSF. The runner does not contact OSF; it accepts the SAP digest and UTC timestamp as operator-supplied inputs. The values in the archived run metadata are an attestation, not an independent OSF check.
+
+From the repository root, run the preflight without inference:
+
+    python research/v9_2_scrubber_ablation/run_scrubber_ablation_v9_2.py --items items_pool_v1.json --output research/v9_2_scrubber_ablation/receipts/NEW_RUN.json
+
+After the SAP upload is complete, run with the actual SAP digest and OSF UTC timestamp:
+
+    python research/v9_2_scrubber_ablation/run_scrubber_ablation_v9_2.py --items items_pool_v1.json --output research/v9_2_scrubber_ablation/receipts/NEW_RUN.json --execute --osf-sap-sha256 SAP_SHA256 --osf-sap-registered-utc ACTUAL_OSF_TIMESTAMP_UTC
+
+To continue that checkpoint after a runtime interruption, pass the same checkpoint to both options:
+
+    python research/v9_2_scrubber_ablation/run_scrubber_ablation_v9_2.py --items items_pool_v1.json --output research/v9_2_scrubber_ablation/receipts/NEW_RUN.json --resume-from research/v9_2_scrubber_ablation/receipts/NEW_RUN.json --execute --osf-sap-sha256 SAP_SHA256 --osf-sap-registered-utc ACTUAL_OSF_TIMESTAMP_UTC
+
+Use a new output path for each new run so previous receipts remain intact. The runner requires a compatible CUDA GPU. The runner help command lists the current flags.

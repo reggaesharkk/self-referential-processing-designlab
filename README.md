@@ -52,6 +52,23 @@ I do not describe the runs archived at `b154cc8` as preregistered results: they 
 
 [Read my complete v9 results report](research/v9_0_prospective/CONFIRMATORY_RESULTS_v9.md) · [Machine-readable synthesis](research/v9_0_prospective/confirmatory_receipts/CONFIRMATORY_SYNTHESIS_v9.json) · [Final SHA-256 list](research/v9_0_prospective/SHA256SUMS_v9_FINAL.txt)
 
+### v9.2 scrubber-swap ablation · run 1 · 2 December 2026
+
+I kept Gemma 9B as the evaluated model and changed its independent style scrubber from Mistral 7B to Qwen 7B. The run recorded 260 item rows, but only 7 completed the full pipeline; 253 ended in the style-range skip. It used 1,828 local T4 generations, made no external API requests, and cost $0.00 in external API spend.
+
+| Measure | Run 1 |
+| --- | ---: |
+| Complete pipelines | 7 / 260 |
+| Style-range skips | 253 / 260 |
+| Failed-closed items | 0 |
+| Joint Phase 1 and Domain 2 1→1 | 4 / 260 (1.54%) |
+| Transitions among the 7 completed items | 4 1→1, 3 1→0, 0 0→1, 0 0→0 |
+| Pre-specified gates passed | 0 / 3 |
+
+G1 failed (95% item-bootstrap interval for joint 1→1: 0.38%–3.08%; required lower end ≥75%). G2 failed (only 6 items had paired outcomes in both routes; equivalence within ±5 percentage points was not established). G3 failed (Manski bounds 1.54%–98.85%; the lower end is below 70%). The 253 skipped items are missing digit outcomes, not negative answers. This run shows that the Gemma/Qwen route was not operationally usable for the planned full-pool comparison. Since the Mistral control is historical and only six items have paired digit outcomes across routes, this does not establish which model caused the earlier v9.0 pattern.
+
+[Read the run 1 summary](research/v9_2_scrubber_ablation/receipts/2026-12-02_run_1_completed_with_style_skips/RUN_SUMMARY.md) · [Detailed v9.2 overview and gate results](research/v9_2_scrubber_ablation/README.md) · [Machine-readable analysis](research/v9_2_scrubber_ablation/receipts/2026-12-02_run_1_completed_with_style_skips/ANALYSIS.json) · [Archived source ZIP](research/v9_2_scrubber_ablation/receipts/2026-12-02_run_1_completed_with_style_skips/v9_2_gemma_9b_qwen_scrubber_resumed_20261202T121036.891835Z.zip)
+
 This local-HF work is a separate v9 protocol variant and leaves my frozen v8.6.3 files and item pool unchanged.
 
 I archive successive checkpoints so readers can trace each run as it progresses. [Checkpoint archive](research/v9_0_prospective/confirmatory_receipts/)

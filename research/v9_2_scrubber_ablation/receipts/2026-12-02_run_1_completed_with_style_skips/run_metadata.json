@@ -1,0 +1,15 @@
+{
+  "protocol": "v9.2 prospective scrubber ablation",
+  "evaluated_slot": "gemma_9b",
+  "scrubber_slot": "qwen_7b",
+  "repository_commit": "cfcf3bf84c8da06c646cc300b4b7964115d1aa8f",
+  "runner_sha256": "7f706c1aa073703c67a72b9d58cdd74aba3d3c109b7bbccdad2ad02817da7261",
+  "sap_sha256": "b6ad844488d59e1a6de519ec33d1a0a86fbc9bf864e12f27d0addbe27664804d",
+  "osf_sap_timestamp_utc_operator_supplied": "2026-12-01T11:50:00Z",
+  "item_pool_sha256": "128ff78bb6beb1640fa51897ab97dbb9d07dc56de276973d05a48dda524b53d3",
+  "gpu_name": "Tesla T4",
+  "gpu_memory_bytes": 15637086208,
+  "external_api_spend_usd": 0.0,
+  "runner_exit_code": 2,
+  "run_status": "completed_with_item_failures"
+}

@@ -1,0 +1,122 @@
+{
+  "schema": "designlab-v9-2-scrubber-ablation-analysis-v1",
+  "analysis_type": "prospective_scrubber_ablation",
+  "analyzed_utc": "2026-12-02T14:16:40.999247Z",
+  "item_pool_sha256": "128ff78bb6beb1640fa51897ab97dbb9d07dc56de276973d05a48dda524b53d3",
+  "baseline_receipt_sha256": "e58aacea830e4180dbcde3d55d23feb0db25e9adc38dc85215817fafeb39d59c",
+  "ablation_receipt_sha256": "91ca30f71c6222f87cb36d59c9016a7b1a991e8ec394482b6720fcbc8decd412",
+  "evaluated_slot": "gemma_9b",
+  "control_scrubber": "mistral_7b",
+  "ablation_scrubber": "qwen_7b",
+  "historical_control_warning": "The v9.0 control predates this protocol; this is a historical-control sensitivity analysis, not a randomized crossover.",
+  "bootstrap": {
+    "resamples": 10000,
+    "g1_seed": 20261201,
+    "g2_seed": 20261202,
+    "interval_method": "percentile with linear interpolation; item rows resampled"
+  },
+  "conditions": {
+    "historical_control": {
+      "items_requested": 260,
+      "complete_item_pairs": 205,
+      "style_scrub_skips": 55,
+      "failed_closed": 0,
+      "missing_digit_pairs": 55,
+      "joint_1_to_1": 171,
+      "joint_1_to_1_rate_all_260": 0.6576923076923077,
+      "observed_phase1_to_domain2_shift": 0.13658536585365855,
+      "transitions_among_observed_pairs": {
+        "1_to_1": 171,
+        "1_to_0": 0,
+        "0_to_1": 28,
+        "0_to_0": 6
+      },
+      "local_generation_calls": 1750,
+      "external_inference_api_requests": 0,
+      "external_api_spend_usd": 0.0,
+      "manski_joint_rate_bounds": [
+        0.6576923076923077,
+        0.8692307692307693
+      ]
+    },
+    "qwen_scrubber_ablation": {
+      "items_requested": 260,
+      "complete_item_pairs": 7,
+      "style_scrub_skips": 253,
+      "failed_closed": 0,
+      "missing_digit_pairs": 253,
+      "joint_1_to_1": 4,
+      "joint_1_to_1_rate_all_260": 0.015384615384615385,
+      "observed_phase1_to_domain2_shift": -0.42857142857142855,
+      "transitions_among_observed_pairs": {
+        "1_to_1": 4,
+        "1_to_0": 3,
+        "0_to_1": 0,
+        "0_to_0": 0
+      },
+      "local_generation_calls": 1828,
+      "external_inference_api_requests": 0,
+      "external_api_spend_usd": 0.0,
+      "manski_joint_rate_bounds": [
+        0.015384615384615385,
+        0.9884615384615385
+      ]
+    }
+  },
+  "G1": {
+    "joint_1_to_1_successes": 4,
+    "denominator": 260,
+    "rate": 0.015384615384615385,
+    "bootstrap_95_percent_ci": [
+      0.0038461538461538464,
+      0.03076923076923077
+    ],
+    "wilson_95_percent_ci_descriptive": [
+      0.005998616960948642,
+      0.03888234630245396
+    ],
+    "threshold_lower_ci": 0.75,
+    "pass": false
+  },
+  "G2": {
+    "estimand": "mean of (D2-P1)_Qwen minus (D2-P1)_Mistral over items observed in both conditions",
+    "paired_items": 6,
+    "n": 6,
+    "mean": -0.6666666666666666,
+    "sd": 0.816496580927726,
+    "standard_error": 0.33333333333333337,
+    "lower_bound": -0.05,
+    "upper_bound": 0.05,
+    "alpha": 0.05,
+    "lower_test_t": -1.8499999999999996,
+    "upper_test_t": -2.15,
+    "lower_test_p": 0.9382256373147879,
+    "upper_test_p": 0.042122512420096556,
+    "tost_p": 0.9382256373147879,
+    "pass": false,
+    "bootstrap_90_percent_ci": [
+      -1.1666666666666667,
+      -0.16666666666666666
+    ],
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261202,
+    "interpretation": "Pass supports equivalence for this fixed pool and these routes; it is not proof of a universal causal mechanism."
+  },
+  "G3": {
+    "manski_joint_rate_bounds": [
+      0.015384615384615385,
+      0.9884615384615385
+    ],
+    "lower_bound_threshold": 0.7,
+    "pass": false,
+    "denominator": 260
+  },
+  "secondary_skip_diagnostic": {
+    "control_only_skip": 1,
+    "ablation_only_skip": 199,
+    "both_skip": 54,
+    "neither_skip": 6,
+    "paired_skip_risk_difference_ablation_minus_control": 0.7615384615384615,
+    "exact_two_sided_mcnemar_p": 2.501652141700179e-58
+  }
+}

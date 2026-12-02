@@ -1,7 +1,9 @@
 # v9.2 ablation receipts
 
-This directory is reserved for Gemma 9B runs using Qwen 7B as the utility scrubber.
+Each run is stored in its own dated directory. The receipt package is preserved unchanged; analysis summaries and checksums are additive records. A skipped item has no completed digit pair and must not be counted as a negative answer.
 
-The runner writes a unique JSON checkpoint here, flushes it after every item, and writes a SHA-256 sidecar after each checkpoint update. Do not replace an earlier run. For a resumed run, use the same JSON output path and pass it as both the output and resume source through the runner's --resume-from option.
+## Archived run
 
-No v9.2 generation receipt is included at setup time. A protocol file or code commit is not a model run. Only receipts created by actual local-HF execution belong here.
+[2026-12-02 run 1 — Gemma 9B evaluated with Qwen 7B as scrubber](2026-12-02_run_1_completed_with_style_skips/RUN_SUMMARY.md)
+
+The run contains 260 terminal item records: 7 full pipelines, 253 style-range skips, and no failed-closed items. It used 1,828 local generations and $0.00 external API spend. All three pre-specified gates failed. The archive directory includes the original downloaded ZIP, the analyzer output, the run log and metadata, and a SHA-256 manifest.
